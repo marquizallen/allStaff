@@ -1,0 +1,95 @@
+
+******************************************
+
+THE REPOSITORY PACKAGES CONTAINS THE FOLLOWING SUBPACKAGES:
+
+1.) Entities: contains Java classes representing the application's domain objects or database entities.
+2.) Repository Interfaces: contains the classes responsible for data access and database operations.
+3.) Services: contains the application's business logic.
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Entities
+- Contains Java classes that represent the application's database entities. These classes define the structure 
+of the data stored in the database and establish relationships between related tables.
+- The application uses Java Persistence API (JPA) annotations for Object-Relational Mapping (ORM), allowing Java
+objects to be mapped to database tables and their corresponding columns.
+
+~ Technologies and Annotations ~
+JPA: handles object-relational mapping between Java classes and database tables.
+@Entity: identifies a Java class as a persistent entity.
+@Table: specifies the database table associated with an entity.
+@Id: identifies the primary key of an entity.
+@OneToOne: defines a one-to-one relationship between entities.
+@JoinColumn: specifies the database column used to establish a relationship between entities.
+@Data: a Lombok annotation that generates commonly used methods, including getters, setters, and other utility methods.
+
+~ Responsibilities ~
+- Represent database tables through Java classes.
+- Define entity attributes corresponding to database columns.
+- Establish relationship between related entities.
+- Provide a structured way to access and manage database records through JPA.
+
+~ Database Mapping ~
+- Each entity is mapped to its corresponding database table using JPA annotations. Relationships between entities
+ are configured through association annotations, allowing related information to be accessed without handling every 
+ database relationship.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+Repository Interfaces
+- Contains Java interfaces that define the data access operations required by the application.
+- These interfaces establish contracts for database operations and provide an abstraction between the service layer 
+and the actual repository implementations.
+
+~ Responsibilities ~
+- Define method declarations for database operations.
+- Establish contracts for repository implementation classes.
+- Promote loose coupling between application layers.
+- Separate data access definitions from their implementations.
+
+~ Spring Annotations ~
+@Repository: used on repository implementation classes to identify them as Spring-managed components responsible for
+data access.It also enables Spring's persistence exception translation mechanism.
+
+~ Architecture ~
+- The service layer communicates with repository interfaces rather than directly depending on their implementation 
+classes. This promotes maintainability, flexibility, and separation of concerns.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+Services
+- Contains Java classes responsible for implementing the application's business logic and coordinating application
+operations.
+- These classes act as an intermediary between the controller layer and the repository layer, ensuring that business
+rules and application workflows are handled independently of database access implementation.
+
+~ Responsibilities ~
+- Implement application business logic.
+- Process and coordinate application operations.
+- Perform necessary validations and business rule checks.
+- Communicate with repository interfaces to perform data access operations.
+- Coordinate interactions between multiple repositories when necessary.
+
+~ Spring Annotations ~
+@Service: identifies a class as a service-layer component and allows Spring to detect and manage it through component
+scanning.
+
+@Transactional: defines transaction boundaries for database operations, helping ensure that related operations are executed
+within a transaction. By default, Spring rolls back transactions for unchecked exceptions and errors.
+
+
+~ Architecture ~
+- The service layer receives requests from controllers and coordinates the required operations through repository interfaces.
+- Business logic and transaction management are handled within the appropriate service methods to maintain consistency and 
+separation of concerns.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+
+
+
+
+ 

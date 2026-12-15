@@ -1,0 +1,614 @@
+
+/* ======================================
+   GLOBAL COLOR PALETTE
+====================================== */
+
+:root {
+    --sage-light: #D5EDAA;
+    --lime-light: #D2FD9A;
+    --sage-medium: #B8D98B;
+    --sage-header: #A9C77D;
+
+    --cream: #F3F9E9;
+    --cream-green: #EAF4D9;
+
+    --olive-text: #526442;
+    --olive-dark: #405333;
+
+    --shadow-green: rgba(110, 140, 75, 0.18);
+}
+
+
+/* ======================================
+   BODY
+====================================== */
+
+body {
+    margin: 0;
+    padding: 0;
+
+    min-height: 100vh;
+
+    background: var(--cream);
+
+    font-family: 'Avenir Light', sans-serif;
+}
+
+
+/* ======================================
+   NAVIGATION
+====================================== */
+
+#navigation {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 10px 35px;
+
+    height: 75px;
+
+    box-sizing: border-box;
+
+    background: linear-gradient(
+        to bottom,
+        #D5EDAA,
+        #D2FD9A
+    );
+
+    box-shadow:
+        0 6px 15px rgba(110, 140, 75, 0.15),
+        inset 0 -2px 5px rgba(110, 140, 75, 0.08);
+}
+
+
+/* ======================================
+   USER PROFILE
+====================================== */
+
+#userDiv {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 10px 15px;
+
+    color: var(--olive-text);
+
+    font-size: 17px;
+
+    font-family: 'Avenir Light', sans-serif;
+
+    font-weight: bold;
+}
+
+
+/* PROFILE PICTURE */
+
+#profilePictureDash {
+    background-image: url('/static/IMAGES/DEFAULT_PROFILE_PIC.png');
+
+    background-size: cover;
+    background-position: center;
+
+    height: 45px;
+    width: 45px;
+
+    border-radius: 50%;
+
+    border: 3px solid var(--cream);
+
+    box-shadow:
+        4px 4px 9px rgba(110, 140, 75, 0.2),
+        -3px -3px 7px rgba(255, 255, 255, 0.8);
+}
+
+
+/* ======================================
+   ALLSTAFF LOGO
+====================================== */
+
+#allStaffHeader {
+    color: var(--olive-text);
+
+    font-family: 'Skia Black', sans-serif;
+
+    letter-spacing: 7px;
+
+    font-size: 24px;
+
+    margin: 0;
+}
+
+
+/* ======================================
+   PAGE HEADER
+====================================== */
+
+#header2 {
+    position: relative;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 15px 30px;
+
+    min-height: 90px;
+
+    box-sizing: border-box;
+
+    background: linear-gradient(
+        145deg,
+        #EAF4D9,
+        #D5EDAA
+    );
+
+    color: var(--olive-text);
+
+    box-shadow:
+        0 5px 12px rgba(110, 140, 75, 0.12);
+}
+
+
+#header2 h1 {
+    font-family: 'Menlo', monospace;
+
+    font-size: 26px;
+
+    letter-spacing: 1px;
+
+    margin: 0;
+}
+
+
+/* ======================================
+   HOME BUTTON
+====================================== */
+
+#homeButton {
+    position: absolute;
+
+    left: 5%;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    height: 48px;
+    width: 48px;
+
+    font-size: 25px;
+
+    color: var(--olive-dark);
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        145deg,
+        #E9FFD0,
+        #B8D98B
+    );
+
+    box-shadow:
+        6px 6px 12px rgba(110, 140, 75, 0.2),
+        -5px -5px 12px rgba(255, 255, 255, 0.7),
+        inset 2px 2px 4px rgba(255, 255, 255, 0.5);
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+
+#homeButton:hover {
+    background: linear-gradient(
+        145deg,
+        #D2FD9A,
+        #B8D98B
+    );
+
+    transform: translateY(-53%);
+}
+
+
+#homeButton:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+
+/* ======================================
+   MAIN CONTENT
+====================================== */
+
+#payrollContents {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 35px;
+
+    padding: 35px 20px;
+}
+
+
+/* ======================================
+   EMPLOYEE PAYROLL CARD
+====================================== */
+
+.employeeDiv {
+
+    display: flex;
+
+    flex-direction: column;
+
+    width: 850px;
+    max-width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 25px;
+
+    border-radius: 28px;
+
+    background: linear-gradient(
+        145deg,
+        #D5EDAA,
+        #D2FD9A
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.45);
+
+    box-shadow:
+        10px 10px 20px rgba(110, 140, 75, 0.18),
+        -8px -8px 18px rgba(255, 255, 255, 0.75),
+        inset 2px 2px 5px rgba(255, 255, 255, 0.5);
+
+    transition: all 0.3s ease;
+}
+
+
+.employeeDiv:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        13px 15px 25px rgba(110, 140, 75, 0.22),
+        -7px -7px 16px rgba(255, 255, 255, 0.8),
+        inset 2px 2px 5px rgba(255, 255, 255, 0.6);
+}
+
+
+/* ======================================
+   EMPLOYEE INFORMATION
+====================================== */
+
+.employeeInformation {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+
+.employeeHeading {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+
+.employeeSectionLabel {
+    font-family: 'Menlo', monospace;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    font-weight: bold;
+
+    color: #81916C;
+}
+
+
+/* EMPLOYEE ID */
+
+.employeeIdLabel {
+    font-family: 'Menlo', monospace;
+
+    font-size: 19px;
+
+    color: var(--olive-dark);
+
+    margin: 0;
+}
+
+
+/* EMPLOYEE DETAILS */
+
+.employeeDetails {
+    background: linear-gradient(
+        145deg,
+        #F3F9E9,
+        #EAF4D9
+    );
+
+    padding: 15px 18px;
+
+    border-radius: 15px;
+
+    box-shadow:
+        inset 3px 3px 6px rgba(110, 140, 75, 0.08),
+        inset -3px -3px 6px rgba(255, 255, 255, 0.8);
+}
+
+
+.employeeNameGroup {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+
+/* EMPLOYEE NAME */
+
+.personalLabel {
+    font-size: 20px;
+
+    font-weight: bold;
+
+    font-family: 'Avenir Light', sans-serif;
+
+    color: var(--olive-dark);
+}
+
+
+/* EMPLOYEE POSITION */
+
+.positionLabel {
+    font-size: 13px;
+
+    font-family: 'Avenir Light', sans-serif;
+
+    color: #81916C;
+}
+
+
+/* ======================================
+   PAYROLL TABLE
+====================================== */
+
+.tableContainer {
+    width: 100%;
+
+    overflow-x: auto;
+
+    border-radius: 15px;
+
+    box-shadow:
+        5px 5px 12px rgba(110, 140, 75, 0.1),
+        -3px -3px 8px rgba(255, 255, 255, 0.6);
+}
+
+
+.payrollTable {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    background: #F3F9E9;
+
+    font-family: 'Avenir Light', sans-serif;
+
+    text-align: center;
+
+    min-width: 500px;
+}
+
+
+/* TABLE HEADER */
+
+.payrollTable thead {
+    background: #A9C77D;
+
+    color: #405333;
+
+    font-family: 'Menlo', monospace;
+
+    font-size: 12px;
+
+    letter-spacing: 0.5px;
+}
+
+
+.payrollTable th {
+    padding: 15px 12px;
+
+    border: none;
+}
+
+
+/* TABLE BODY */
+
+.payrollTable td {
+    padding: 14px 12px;
+
+    border-bottom: 1px solid #DCE9C9;
+
+    font-size: 13px;
+
+    color: #526442;
+}
+
+
+/* ALTERNATING ROW COLORS */
+
+.payrollTable tbody tr:nth-child(even) {
+    background: #EAF4D9;
+}
+
+
+.payrollTable tbody tr:nth-child(odd) {
+    background: #F7FAF1;
+}
+
+
+/* TABLE HOVER */
+
+.payrollTable tbody tr:hover {
+    background: #D9EFBB;
+}
+
+
+/* PAYOUT VALUES */
+
+.payoutValue {
+    font-weight: bold;
+
+    color: #526F3B !important;
+}
+
+
+/* LAST ROW */
+
+.payrollTable tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* ======================================
+   EMPLOYEE TOTAL PAYOUT
+====================================== */
+
+.employeeTotal {
+
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 20px;
+
+    padding: 15px 20px;
+
+    border-radius: 15px;
+
+    background: linear-gradient(
+        145deg,
+        #B8D98B,
+        #D5EDAA
+    );
+
+    box-shadow:
+        5px 5px 12px rgba(110, 140, 75, 0.12),
+        -4px -4px 10px rgba(255, 255, 255, 0.6);
+}
+
+
+/* TOTAL LABEL */
+
+.totalLabel {
+    font-family: 'Menlo', monospace;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    color: #627C49;
+}
+
+
+/* TOTAL VALUE */
+
+.totalPayout {
+    font-family: 'Menlo', monospace;
+
+    font-size: 22px;
+
+    color: #405333;
+
+    margin: 0;
+}
+
+
+/* ======================================
+   RESPONSIVE DESIGN
+====================================== */
+
+@media screen and (max-width: 600px) {
+
+    #navigation {
+        padding: 10px 15px;
+    }
+
+    #userDiv {
+        font-size: 13px;
+    }
+
+    #allStaffHeader {
+        font-size: 19px;
+
+        letter-spacing: 3px;
+    }
+
+    #header2 {
+        min-height: 80px;
+    }
+
+    #header2 h1 {
+        font-size: 18px;
+    }
+
+    #homeButton {
+        height: 40px;
+        width: 40px;
+
+        left: 15px;
+    }
+
+    #payrollContents {
+        padding: 20px 12px;
+    }
+
+    .employeeDiv {
+        padding: 15px;
+
+        border-radius: 20px;
+    }
+
+    .personalLabel {
+        font-size: 17px;
+    }
+
+    .employeeIdLabel {
+        font-size: 15px;
+    }
+
+    .employeeTotal {
+        padding: 12px;
+    }
+
+    .totalLabel {
+        font-size: 9px;
+    }
+
+    .totalPayout {
+        font-size: 17px;
+    }
+
+}

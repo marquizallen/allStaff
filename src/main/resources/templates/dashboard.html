@@ -1,0 +1,96 @@
+<!DOCTYPE HTML>
+<html>
+	<head>
+		<link rel="stylesheet" href="styling/dashboardStyling.css">
+		<link rel="stylesheet" href="styling/departments_styling.css">
+		<link rel="stylesheet" href="styling/schedules_styling/schedule_management.css">
+		<link rel="stylesheet" href="styling/attendance_styling.css">
+		
+		<!--Employees Stylesheets 
+			* Active Employees 
+			* Inactive Employees
+			* New Employees -->
+		<link rel="stylesheet" href="styling/employees_styling.css">
+		<link rel="stylesheet" href="styling/inactive_employees.css">
+		<link rel="stylesheet" href="styling/new_employees.css">
+	</head>
+	
+	<body>
+		<header id="header">
+			<h1 style="letter-spacing: 10%;">AllStaff</h1>
+		</header>
+		
+		
+		<navigation id="navigation">
+			<div id="userDiv">
+				<label th:text="*{username}"></label>
+				<div id="profilePictureDash"></div>
+			</div>
+			
+			
+			<div class="dateTime">
+				<label class="dateTimeLabel">Simulated Date: </label>
+				<label th:text="*{dateNow}"></label>
+			</div>
+			
+		
+			<div class="dateTime">
+				<label class="dateTimeLabel">Simulated Time:</label>
+				<label th:text="*{timeNow}"></label>
+			</div>
+		
+			
+				
+			<form class="dateTime" method="POST" th:action="@{/4-hours}">
+				<input class="fastForward" type="submit"  value="4X"></input>
+			</form>	
+			
+			<form class="dateTime" method="POST" th:action="@{/8-hours}">
+				<input class="fastForward"  type="submit" value="8X"></input>
+			</form>
+		
+			<form method="GET" action="/simulateDateTime" class="dateTime">
+				<input class="simulate" type="submit" value="Simulate Different Date And Time"></input>
+			</form>	
+		</navigation>
+		
+
+		<div id="mainContainer">
+			<aside id="sidebarMenu">
+			
+				<div class="sidebarButton" id="dashboardBtn">
+					<p>Dashboard</p>
+				</div>
+				
+				<div class="sidebarButton" id="departmentBtn">
+					<p>Departments</p>
+				</div>
+				
+				<div class="sidebarButton" id="employeesBtn">
+					<p>Employees</p>
+				</div>
+				
+				<div class="sidebarButton" id="attendanceBtn">
+					<p>Attendance</p>
+				</div>
+				
+				<div class="sidebarButton" id="schedulesBtn">
+					<p>Schedules</p>
+				</div>
+			
+				<form method="POST" th:action="@{/logout}">
+					<div class="sidebarButton" id="logoutButton"><p>Log Out</p></div>
+					<input type="submit" id="logOutSubmit" hidden>
+				</form>		
+			</aside>
+
+		<main id="contentContainer">		
+			<!--Navigation buttons will be dynamically placed here-->
+		</main>
+	</div>
+
+
+	</body>
+	<script src="javascript/script/dashboard_script.js"></script>
+	
+</html>

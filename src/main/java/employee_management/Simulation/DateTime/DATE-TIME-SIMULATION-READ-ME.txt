@@ -1,0 +1,52 @@
+	   
+		
+**************************
+DateTimeSimulation
+**************************
+
+- The DateTimeSimulation package is responsible for managing the application's simulated date.
+- It allows users to select a desired date and time, which are persisted in the database and used as 
+the application's simulated temporal reference.
+
+
+~~~~~~~~~~~~~~~~~~~~~~~|
+Package Organization --|
+~~~~~~~~~~~~~~~~~~~~~~~|
+
+- This package consists of the following components:
+
+	> CurrentDate 
+		- represents the application's simulated date and provides the entity structure for persisting date information.
+	
+	> CurrentDateRepoInterface 
+		- provides database access and CRUD operations for CurrentDate entities through Spring Data JPA.
+	
+	> CurrentDateService 
+		- handles application-level operations for retrieving, saving, and deleting simulated date records.
+	
+	> CurrentTime 
+		- represents the application's simulated time and provides the entity structure for persisting time information.
+	
+	> CurrentTimeRepoInterface 
+		- provides database access and CRUD operations for CurrentTime entities through Spring Data JPA.
+	
+	> CurrentTimeService 
+		- handles application-level operations for retrieving simulated time records and constructing LocalTime values.
+	
+	> DateTimeSimulationController 
+		- handles user interaction related to date and time simulation. 
+		
+
+|~~~~~~~~~~~~~~~~~~~~~~~|		
+|Overall Responsibility-|
+|~~~~~~~~~~~~~~~~~~~~~~~|
+
+- The package separates date and time representation, database access, application-level operations, and user interaction
+into their respective components.
+
+- This allows the application's simulated date and time to be managed independently while providing a centralized mechanism
+for date and time related functionality.
+
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 

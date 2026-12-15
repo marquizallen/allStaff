@@ -1,0 +1,142 @@
+#mainBody{
+    display: flex;
+	flex-wrap: wrap;
+}
+
+#employees-selection {
+	display: flex;
+	padding: 15px;
+	gap: 100px;
+	
+	
+}
+.status_button {
+	font-size: 20px;
+	font-family: 'Avenir Light';
+	color:rgb(58, 58, 58);
+	border-color: transparent;
+	background-color: transparent;
+	
+}
+
+.underline {
+	border-width: 2px;
+	border-style: solid;
+	color: transparent;
+	width: 50px;
+	transition: all 0.5s ease;
+}
+.active_underline {
+	border-width: 2px;
+	border-style: solid;
+	width: 50px;
+	color: rgb(132, 160, 98);
+
+}
+
+.employeeDiv{
+	position: relative;
+	bottom: 30px;
+	
+	opacity: 0;
+	display: block;
+    background-image: linear-gradient(to right, rgb(13, 20, 14), rgb(113, 138, 96));
+    border-radius: 20px;
+    background-size: 105%;
+    margin: 20px;
+	padding: 20px;
+    width: 500px;
+	height: 240px;
+
+    animation: entry 0.8s ease forwards;
+}
+.label{
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.656);
+    font-family: 'Menlo';
+    font-weight: lighter;
+}
+.value {
+    color: white;
+    font-family: 'Menlo';
+}
+
+#employeeActionBtns {
+	margin-top: 20px;
+	
+	display: flex;
+	gap: 20px;
+}
+
+.manageBtn {
+    font-size: 15px;
+
+    height: 50px;
+    border-radius: 15px;
+    background-color:rgb(88, 87, 87);
+    color: white;
+    border-color: transparent;
+    border-style: solid;
+
+    transition: all 0.3s ease;
+
+}
+
+#deactivateBtn {
+	font-size: 15px;
+
+	height: 50px;
+	border-radius: 15px;
+	background-color:rgb(223, 72, 58);
+	color: white;
+	border-color: transparent;
+	border-style: solid;
+	
+	transition: all 0.3s ease;
+	
+	
+	
+}
+#profilePicture {
+	background-image: url('/IMAGES/DEFAULT_PROFILE_PIC.png');
+	background-size: 103%;
+	height: 70px;
+	width: 70px;
+	
+	border-radius: 100%;
+}
+
+.manageBtn:hover{
+    cursor: pointer;
+    background-color: rgb(58, 59, 62);
+}
+#deactivateBtn:hover {
+	cursor: pointer;
+	background-color: rgb(177, 62, 53);
+}
+
+#form:hover{
+    cursor:pointer;
+}
+.status_button:hover{
+	cursor: pointer;
+}
+.status_button:hover + .underline {
+	color:  rgb(132, 160, 98);
+}
+
+
+@keyframes entry {
+	0% {
+		opacity: 0;
+		bottom: 30px;
+	
+	}
+	100%{
+		opacity: 1;
+		bottom: 0px;
+		
+	}
+	
+}
+

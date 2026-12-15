@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weekly Schedule | AllStaff</title>
+
+    <link href="/styling/schedules_styling/weekly_schedule.css"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <nav id="navigation">
+
+        <div id="userDiv">
+
+            <label th:text="*{firstName}">Marquiz</label>
+            <label th:text="*{lastName}">Allen</label>
+
+            <div id="profilePictureDash"></div>
+
+        </div>
+
+        <h1 id="allStaffHeader">AllStaff</h1>
+
+    </nav>
+
+
+
+    <header id="header2">
+
+        <div>
+            <h1>Schedule for this Week</h1>
+            <p>Weekly employee shift overview</p>
+        </div>
+
+        <form method="GET" action="/dashboard">
+
+            <button id="homeButton" type="submit">
+                &#8962;
+            </button>
+
+        </form>
+
+    </header>
+
+
+
+    <main id="scheduleContainer">
+
+        <div class="scheduleTableContainer">
+
+            <table id="scheduleTable">
+
+                <!-- DATE HEADERS -->
+
+                <thead>
+
+                    <tr>
+
+                        <th class="employeeColumn">
+                            Employee
+                        </th>
+
+                        <th th:each="entry : ${schedulesByDate}"
+                            class="dateColumn">
+
+                            <span th:text="${entry.key}">
+                                September 7, 2026
+                            </span>
+
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <!-- EMPLOYEE ROWS -->
+
+                <tbody>
+
+                    <!-- 
+                        Each date contains its own schedules.
+                        We use the first date to establish the employee rows.
+                    -->
+
+                    <tr th:each="employee : ${schedulesByDate.values().iterator().next()}">
+
+                        <!-- EMPLOYEE INFORMATION -->
+
+                        <td class="employeeColumn">
+
+                            <div class="employeeInfo">
+
+                                <div class="employeeName">
+
+                                    <span th:text="${employee.personalInformation.lastName} + ','">
+                                        Johnson,
+                                    </span>
+
+                                    <span th:text="${employee.personalInformation.firstName}">
+                                        Sarah
+                                    </span>
+
+                                </div>
+
+
+                                <div class="employeeDepartment"
+                                     th:if="${employee.employmentInformation != null}"
+                                     th:text="${departmentNames[employee.employmentInformation.department]}">
+
+                                    Customer Service
+
+                                </div>
+
+
+                                <div class="employeePosition"
+                                     th:if="${employee.employmentInformation != null}"
+                                     th:text="${positionNames[employee.employmentInformation.position]}">
+
+                                    Supervisor
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+
+                        <!-- EMPLOYEE SHIFT FOR EACH DATE -->
+
+                        <td th:each="entry : ${schedulesByDate}"
+                            class="scheduleCell">
+
+                            <!-- FIND THIS EMPLOYEE'S SCHEDULE FOR THIS DATE -->
+
+                            <div class="shiftCell"
+                                 th:with="dailySchedule=${entry.value.?[personalInformation.id == #vars.employee.personalInformation.id]}">
+                                <!-- EMPLOYEE HAS A SCHEDULE -->
+                                <div th:if="${!dailySchedule.isEmpty() and dailySchedule[0].startTime != null}"
+                                     class="shiftTimes">
+                                    <div class="startTime">
+                                        <span class="timeLabel">START</span>
+                                        <span th:text="${dailySchedule[0].getFormattedStartTime}">
+                                            8:00 AM
+                                        </span>
+                                    </div>
+                                    <div class="timeDivider"></div>
+                                    <div class="endTime">
+                                        <span class="timeLabel">END</span>
+                                        <span th:text="${dailySchedule[0].getFormattedEndTime}">
+                                            4:00 PM
+                                        </span>
+                                    </div>
+                                </div>
+                                <!-- EMPLOYEE IS OFF -->
+                                <div class="dayOff"
+                                     th:if="${dailySchedule.isEmpty() or dailySchedule[0].startTime == null}">
+                                    OFF
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

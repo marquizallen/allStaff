@@ -1,0 +1,65 @@
+
+
+******************
+	 MODELS
+******************
+
+- The Models package contains reusable Java classes and enumerations that represent and organize 
+application-level data.
+
+- These classes provide structured representations of information used throughout the application,
+promoting consistency and reusability across different components.
+
+~~~~~~~~~~~~~~
+PURPOSE
+~~~~~~~~~~~~~~
+- Define reusable data structures used throughout the application.
+- Represent application-specific information through regular Java classes.
+- Centralize predefined values and categories through enumerations.
+- Provide structured objects used by custom converters and other application components.
+- Maintain consistency in how application-related information is represented and accessed.
+
+~~~~~~~~~~~~
+ORGANIZATION
+~~~~~~~~~~~~
+- This package primarily consists of the following:
+	
+	> Java Classes 
+	    - contains regular Java classes that represent specific application-related 
+	    information.
+	    
+	    - Some of these classes are utilized by custom converters to provide structured 
+	    objects corresponding to incoming identifiers or values.
+	    
+		EXAMPLES:
+			-> DepartmentOptions.java
+			-> PersonalInfo.java
+			-> Schedule.java
+	
+	
+	> Enumerations (Enums): 
+		- contains enumerations representing predefined constants, categories, and 
+		values used throughout the application. 
+		
+		- Enums help maintain consistency and provide type-safe alternatives to 
+		arbitrary string or numeric values.
+	
+		EXAMPLES:
+			-> Departments.java
+			-> EmploymentType.java
+			-> Months.java
+			-> Positions.java
+	
+~~~~~~~~~~~~~
+GUIDELINES
+~~~~~~~~~~~~~~
+- Use descriptive and meaningful class names.
+- Keep classes focused on representing their intended data.
+- Use enums when dealing with a predefined and fixed set of values.
+- Reuse existing models whenever applicable.
+- Avoid duplicating data structures or introducing unnecessary business logic into model classes.
+
+~~~~~~~~~~~~~~~~~
+
+
+

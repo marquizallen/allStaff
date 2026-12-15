@@ -1,0 +1,109 @@
+#checkboxesMain {
+	overflow-y: auto; /* ONLY this area scrolls */
+	overflow-x: hidden;
+	
+}
+#mainContainer {
+	height: 100%;
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	
+	background-image: linear-gradient(to right, rgb(9, 17, 9), rgb(0, 0, 0));
+	padding: 20px;
+	
+	margin-top: -10px;
+}
+
+#infos {
+	width: 600px;
+	height: 250px;
+	background-image: linear-gradient(to right,rgb(56, 103, 74), rgb(72, 138, 88));
+	
+	border-radius: 20px;
+	display: flex;
+	flex-direction: column;
+	
+	align-items: center;
+	justify-content: center;
+}
+
+#header {
+    background-color:rgb(8, 15, 11);
+    height:100px;
+    width: 100%;
+
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color:rgb(114, 209, 150);
+    font-family: 'Skia Black';
+
+    font-size: 20px;
+    word-spacing: 5%;
+}
+
+.label {
+	color: rgb(35, 35, 35);
+	font-family: 'Avenir Light';
+	font-style:italic;
+	font-size: 20px;
+}
+.value {
+	color: white;
+	font-family: 'Avenir Light';
+	font-size: 35px;
+}
+
+.checkboxesDiv {
+	padding: 20px;
+	
+	font-family: 'Avenir light';
+	background-color: rgb(24, 24, 24);
+	color: white;
+	
+	text-align: center;
+	display: flex;
+	flex-direction: column;
+}
+
+#acknowledgementDiv {
+	padding: 20px;
+
+	font-family: 'Avenir light';
+	background-color: rgb(24, 24, 24);
+	color: white;
+
+	text-align: center;
+	
+}
+#manageBtn {
+	height: 50px;
+	width: 250px;
+	
+	font-size: 20px;
+	
+	font-family: 'Avenir Light';
+	border-radius: 20px;
+	border-style: solid;
+	border-color: transparent;
+	
+	background-color: rgb(109, 161, 31);
+	color: white;
+	
+	transition: all 0.3s ease;
+	
+}
+#manageBtn.restricted {
+	pointer-events: none;
+	background-color: darkgray;
+	
+}
+
+#manageBtn:hover{
+	cursor: pointer;
+	background-color: rgb(60, 90, 17);
+	
+}
+

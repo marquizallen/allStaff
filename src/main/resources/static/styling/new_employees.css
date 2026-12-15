@@ -1,0 +1,95 @@
+#mainBody{
+    display: flex;
+	flex-wrap: wrap;
+
+}
+
+#employees-selection {
+	display: flex;
+	padding: 15px;
+	gap: 100px;
+	
+	
+}
+#newEmployeesModal {
+	display: flex;
+	flex-wrap: wrap;
+}
+.header_employees {
+	color: rgb(50, 53, 54);
+	font-family: 'Menlo';
+	font-weight: 'Lighter';
+	
+	
+}
+
+#newEmployeeDiv{
+	position: relative;
+	bottom: 30px;
+	
+	opacity: 0;
+	display: block;
+    background-image: linear-gradient(to right, rgb(183, 184, 175), rgb(176, 192, 142));
+    border-radius: 20px;
+    background-size: 105%;
+    margin: 20px;
+	padding: 20px;
+    width: 500px;
+	height: 150px;
+
+    animation: entry 0.8s ease forwards;
+}
+.new_label{
+    font-size: 15px;
+    color: rgb(30, 30, 30);
+    font-family: 'Menlo';
+    font-weight: lighter;
+}
+.new_value {
+    color: rgb(0, 0, 0);
+    font-family: 'Menlo';
+}
+.new_manageBtn {
+    font-size: 15px;
+
+    height: 50px;
+    border-radius: 15px;
+    background-color:rgb(57, 181, 59);
+    color: white;
+    border-color: transparent;
+    border-style: solid;
+
+    transition: all 0.3s ease;
+
+}
+#profilePicture {
+	background-image: url('/IMAGES/DEFAULT_PROFILE_PIC.png');
+	background-size: 103%;
+	height: 70px;
+	width: 70px;
+	
+	border-radius: 100%;
+}
+
+.new_manageBtn:hover{
+    cursor: pointer;
+    background-color:rgb(35, 113, 37);
+}
+#form:hover{
+    cursor:pointer;
+}
+
+@keyframes entry {
+	0% {
+		opacity: 0;
+		bottom: 30px;
+	
+	}
+	100%{
+		opacity: 1;
+		bottom: 0px;
+		
+	}
+	
+}
+

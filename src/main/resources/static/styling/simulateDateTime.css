@@ -1,0 +1,151 @@
+/* General page styling */
+#body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    
+    background: linear-gradient(
+        to bottom,
+        rgb(213, 237, 170),
+        rgb(210, 253, 154)
+    );
+
+    font-family: 'Avenir Light', sans-serif;
+}
+
+/* Main heading */
+#mainHeader {
+    font-family: 'Avenir Light', sans-serif;
+    font-weight: lighter;
+    color: rgb(83, 112, 65);
+    font-size: 40px;
+    text-align: center;
+}
+
+/* Main form container */
+#formContainerDiv {
+    position: relative;
+    top: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    border-radius: 45px;
+
+    background: linear-gradient(
+        145deg,
+        rgb(224, 245, 192),
+        rgb(195, 226, 153)
+    );
+
+    width: 40%;
+    min-width: 320px;
+    height: 550px;
+
+    /* Claymorphism shadows */
+    box-shadow:
+        12px 12px 24px rgba(119, 148, 83, 0.25),
+        -12px -12px 24px rgba(255, 255, 235, 0.8),
+        inset 4px 4px 8px rgba(255, 255, 255, 0.35),
+        inset -4px -4px 8px rgba(120, 153, 83, 0.08);
+}
+
+/* Date input */
+#updateDate {
+    border: none;
+    outline: none;
+
+    border-radius: 20px;
+    font-family: 'Menlo', monospace;
+    color: rgb(75, 98, 61);
+
+    background: linear-gradient(
+        145deg,
+        rgb(202, 232, 164),
+        rgb(218, 243, 185)
+    );
+
+    display: flex;
+    padding: 20px;
+
+    box-shadow:
+        inset 5px 5px 10px rgba(133, 164, 97, 0.2),
+        inset -5px -5px 10px rgba(255, 255, 240, 0.8);
+}
+
+/* Time input */
+#updateTime {
+    border: none;
+    outline: none;
+
+    border-radius: 20px;
+    font-family: 'Menlo', monospace;
+    color: rgb(75, 98, 61);
+
+    background: linear-gradient(
+        145deg,
+        rgb(202, 232, 164),
+        rgb(218, 243, 185)
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    box-shadow:
+        inset 5px 5px 10px rgba(133, 164, 97, 0.2),
+        inset -5px -5px 10px rgba(255, 255, 240, 0.8);
+}
+
+/* Button */
+.button {
+    text-align: center;
+    margin-left: 20px;
+
+    height: 45px;
+    width: 120px;
+
+    border: none;
+    border-radius: 20px;
+
+    background: linear-gradient(
+        to bottom,
+        rgb(213, 237, 170),
+        rgb(210, 253, 154)
+    );
+
+    color: rgb(77, 105, 57);
+    font-family: 'Menlo', monospace;
+
+    cursor: pointer;
+
+    box-shadow:
+        6px 6px 12px rgba(119, 148, 83, 0.25),
+        -6px -6px 12px rgba(255, 255, 240, 0.8);
+
+    transition: all 0.2s ease;
+}
+
+/* Button hover */
+.button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        8px 8px 16px rgba(119, 148, 83, 0.3),
+        -8px -8px 16px rgba(255, 255, 240, 0.9);
+}
+
+/* Button click */
+.button:active {
+    transform: translateY(1px);
+
+    box-shadow:
+        inset 4px 4px 8px rgba(119, 148, 83, 0.25),
+        inset -4px -4px 8px rgba(255, 255, 240, 0.8);
+}

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AllStaff | Create Schedule</title>
+    <link rel="stylesheet" href="/styling/schedules_styling/schedule_form.css">
+</head>
+
+<body id="mainBody">
+    <!-- Navigation -->
+    <nav id="navigation">
+        <div id="brand">
+            <h1>AllStaff</h1>
+            <span>EMPLOYEE MANAGEMENT</span>
+        </div>
+        <div id="userDiv">
+            <div id="userDetails">
+                <label th:text="*{firstName}"></label>
+                <label th:text="*{lastName}"></label>
+            </div>
+            <div id="profilePictureDash"></div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header id="pageHeader">
+        <div>
+            <span class="pageSubtitle">SCHEDULING MANAGEMENT</span>
+            <h1>Create New Schedule</h1>
+            <p>Build and manage employee schedules for your team.</p>
+        </div>
+
+        <form method="GET" action="/dashboard">
+            <button id="homeButton" type="submit">
+                ← Dashboard
+            </button>
+        </form>
+    </header>
+
+
+    <main id="mainContent">
+        <!-- Date Range Selection -->
+        <section id="calendarGenerator">
+            <div class="sectionHeading">
+                <div>
+                    <h2>Schedule Date Range</h2>
+                    <p>Select the dates you want to schedule.</p>
+                </div>
+               
+            </div>
+
+            <form th:action="@{/schedule}" method="get" id="dateForm">
+                <div class="dateInputs">
+                    <div class="dateField">
+                        <label>Start Date</label>
+                        <div class="dateSelects">
+							    
+							<select name="startMonth">
+                                <option
+                                    th:each="month : ${months}"
+                                    th:value="${month.id}"
+                                    th:text="${month.label}">
+                                </option>
+                            </select>
+
+                            <select name="startDay">
+                                <option
+                                    th:each="day : ${days}"
+                                    th:text="${day}"
+                                    th:value="${day}">
+                                </option>
+                            </select>
+
+                            <select name="startYear">
+                                <option
+                                    th:each="year : ${years}"
+                                    th:text="${year}"
+                                    th:value="${year}">
+                                </option>
+                            </select>
+
+                        </div>
+                    </div>
+
+
+                    <div class="dateDivider">→</div>
+
+
+                    <div class="dateField">
+                        <label>End Date</label>
+
+                        <div class="dateSelects">
+
+                            <select name="endMonth">
+                                <option
+                                    th:each="month : ${months}"
+                                    th:value="${month.id}"
+                                    th:text="${month.label}">
+                                </option>
+                            </select>
+
+                            <select name="endDay">
+                                <option
+                                    th:each="day : ${days}"
+                                    th:text="${day}"
+                                    th:value="${day}">
+                                </option>
+                            </select>
+
+                            <select name="endYear">
+                                <option
+                                    th:each="year : ${years}"
+                                    th:text="${year}"
+                                    th:value="${year}">
+                                </option>
+                            </select>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <button class="updateButton" type="submit">
+                    ↻ Update Calendar
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Employee Schedule -->
+        <section id="scheduleSection">
+
+            <div id="scheduleHeading">
+
+                <div>
+                    <h2>Employee Schedules</h2>
+                    <p>Assign working hours to each employee.</p>
+                </div>
+
+                <div class="scheduleLegend">
+                    <span class="legendDot"></span>
+                    Scheduled Shift
+                </div>
+
+            </div>
+
+
+            <form th:action="@{/submitSchedule}" method="POST"
+                  id="scheduleForm">
+
+                <div id="calendarContainer">
+
+                    <div id="calendarGrid">
+
+                        <!-- Employee Header -->
+                        <div class="employeeHeader"></div>
+
+
+                        <!-- Date Headers -->
+                        <div class="dateHeaders">
+                            <div class="dateHeader" th:each="day : ${dates}">
+                                <span th:text="${day.dayName}"></span>                   
+								<strong th:text="${day.displayDate}"></strong>
+                            </div>
+                        </div>
+
+
+                        <!-- Employee Rows -->
+                        <div class="employeeRows">
+                            <div class="employeeRow" th:each="employee : ${employees}">
+                                <!-- Employee Information -->
+                                <div class="employeeInfo">
+                                    <div class="employeeInitials"
+                                         th:text="${#strings.substring(employee.personalInformation.firstName,0,1) 
+											+ #strings.substring(employee.personalInformation.lastName,0,1)}">         
+                                    </div>
+
+                                    
+									<div class="employeeDetails">
+                                        <strong
+                                            th:text="${employee.personalInformation.firstName + 
+												' ' + employee.personalInformation.lastName}">
+                                        </strong>
+                                        <span th:text="${employee.department}"></span>
+                                        <small th:text="${employee.position}"></small>
+                                    </div>
+                                </div>
+
+
+                                <!-- Daily Schedule Cells -->
+								<div class="employeeDates">
+                                    <div class="calendar"
+                                         th:each="day : ${dates}">
+
+										 <input type="hidden"
+                                               name="employeeId"
+                                               th:value="${employee.id}">
+
+                                        <input type="hidden"
+                                               name="scheduledYear"
+                                               th:value="${day.getYear()}">
+
+                                        <input type="hidden"
+                                               name="scheduledMonth"
+                                               th:value="${day.getMonth()}">
+
+                                        <input type="hidden"
+                                               name="scheduledDay"
+                                               th:value="${day.getDay()}">
+											   
+                                        <div class="shiftLabel">
+                                            <span class="legendDot"></span>
+                                            SHIFT
+                                        </div>
+
+
+                                        <label>START TIME</label>
+
+                                        <select name="timeStart">
+                                            <option
+                                                th:each="timeOption : ${timeSelection}"
+                                                th:text="${timeOption.label}"
+                                                th:value="${timeOption.value}">
+                                            </option>
+                                        </select>
+
+
+                                        <label>END TIME</label>
+
+                                        <select name="timeEnd">
+                                            <option
+                                                th:each="timeOption : ${timeSelection}"
+                                                th:text="${timeOption.label}"
+                                                th:value="${timeOption.value}">
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Submit Footer -->
+                
+				<div id="submitFooter">
+                    <div>
+                        <strong>Ready to publish?</strong>
+                        <p>Review your employee schedules before submitting.</p>
+                    </div>
+                    <button id="submitButton" type="submit">
+                        Submit Schedule →
+                    </button>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

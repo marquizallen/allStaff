@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+    <head>
+		<link rel="stylesheet" href="styling/employmentinfo_styling.css">
+	</head>
+
+    <body id="mainBody">
+		
+		<div id="formContainer">
+		<form method="POST" th:action="@{/updateEmployment}">
+		
+		<div id="employeeInfo"> 
+			<h1 class="header">Employee Info</h1>
+			<input type="hidden" name="employeeId" th:value="${employee.id}"> 
+			<label class="infoLabel"> Employee ID: </label>
+			<label th:text="${employee.id}">995081750</label> <br>
+			
+			<label class="infoLabel">First Name: </label>
+			<label th:text="${employee.firstName}">Marquiz</label> <br>
+
+			<label class="infoLabel">Last Name:</label>
+			<label th:text="${employee.lastName}">Allen </label> <br>
+		</div> <br> 
+		<hr>
+
+		<div id="employmentInfo" th:if="${employment != null}"> 
+			<h1 id="header">Current Employment Status</h1>
+			<input type="hidden" name="employeeId" th:value="${employee.id}"> 
+			
+			<label class="infoLabel"> Employment Type: </label>
+			<label th:text="${employmentType.label}" th:if="${employmentType != null}">Full-Time</label> <br>
+			<label th:if="${employmentType == null}">No Employment Assigned</label>
+			
+			<label class="infoLabel">Department: </label>
+			<label th:text="${department.label}" th:if="${department != null}">Hardware</label> <br>
+		
+
+			<label class="infoLabel">Position:</label>
+			<label th:text="${position.label}" th:if="${position != null}">Coordinator </label> <br>
+
+			<label class="infoLabel">Hourly Rate:</label>
+			<label th:text="'$' + ${employment.hourlyRate}">$30.21</label>
+		</div> <br> 
+		<hr>
+		
+
+
+
+	    <div id="forms">
+		<h1 id="header">Update Employment</h1>
+		<label class="label">Employment Type</label>
+        <select class="selects" name="employmentType">
+			<option
+			th:each="employment : ${employmentOpts}"
+			th:value="${employment.id}"
+			th:text="${employment.label}"
+			></option>    
+        </select> <br> 
+
+        <label class="label">Departments</label>
+        <select class="selects" name="department" id="department">
+			<option class="deptOption"
+			th:each="department : ${departments}"
+			th:value="${department.id}"
+			th:text="${department.label}"
+			></option>
+        </select> <br>
+
+        <label class="label">Positions</label>
+        <select class="selects" name="position" id="position">
+			<option class="positionOptions"
+			th:each="position : ${positions}"
+			th:value="${position.id}"
+			th:text="${position.label}"
+			></option>
+        </select> <br> <br>
+
+        <label class="label">Hourly Rate:</label> <br>
+        <textarea id="hourlyRateInput" name="hourlyRate" th:value="${hourlyRate}"></textarea>
+
+		<br><br>
+		
+		<button id="submit" type="submit">Submit</button>
+		</form>
+		</div>
+		
+		</div>
+		
+		<script src="javascript/script/employee_info_script.js"></script>
+
+    </body>
+
+
+</html>

@@ -1,0 +1,169 @@
+
+/* MAIN CONTAINER */
+.attendanceContainer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    padding: 25px;
+    align-items: start;
+    font-family: 'Avenir Light', sans-serif;
+}
+
+/* DEPARTMENT CONTAINER */
+.employeeFullInfo {
+    background: linear-gradient(
+        to bottom,
+        rgb(213, 237, 170),
+        rgb(210, 253, 154)
+    );
+
+    padding: 20px;
+    border-radius: 25px;
+
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+
+    box-shadow:
+        8px 8px 20px rgba(110, 140, 75, 0.16),
+        -6px -6px 15px rgba(255, 255, 255, 0.7),
+        inset 2px 2px 5px rgba(255, 255, 255, 0.5);
+}
+
+/* DEPARTMENT TITLE */
+.deptHeader {
+    font-size: 22px;
+    font-weight: 600;
+
+    color: #526442;
+
+    background: linear-gradient(
+        145deg,
+        #efffd8,
+        #d5edaa
+    );
+
+    padding: 15px 20px;
+    margin: 0 0 18px 0;
+
+    border-radius: 15px;
+
+    box-shadow:
+        5px 5px 12px rgba(110, 140, 75, 0.15),
+        -4px -4px 10px rgba(255, 255, 255, 0.65),
+        inset 2px 2px 4px rgba(255, 255, 255, 0.5);
+}
+
+/* SPREADSHEET COLUMN HEADERS */
+.spreadsheetHeader {
+    display: grid;
+    grid-template-columns: 1.2fr 1.5fr 1fr 1fr;
+
+    padding: 13px 10px;
+
+    background: #a9c77d;
+    color: #405333;
+
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+
+    border-radius: 12px 12px 0 0;
+    gap: 8px;
+}
+
+/* EMPLOYEE ROWS */
+.employeeRow {
+    display: grid;
+    grid-template-columns: 1.2fr 1.5fr 1fr 1fr;
+
+    align-items: center;
+    gap: 8px;
+
+    padding: 15px 10px;
+
+    background: #f5faec;
+    color: #526442;
+
+    border-bottom: 1px solid #dce9c9;
+
+    font-size: 13px;
+
+    transition: background 0.2s ease;
+}
+
+/* ALTERNATING ROWS */
+.employeeRow:nth-child(even) {
+    background: #eaf4d9;
+}
+
+/* LAST ROW */
+.employeeRow:last-child {
+    border-radius: 0 0 12px 12px;
+    border-bottom: none;
+}
+
+/* ROW HOVER */
+.employeeRow:hover {
+    background: #d9efbb;
+}
+
+/* POSITION */
+.positionHeader {
+    font-size: 12px;
+    color: #81916c;
+    font-weight: 600;
+}
+
+/* EMPLOYEE NAME */
+.employeeName {
+    font-size: 14px;
+    font-weight: bold;
+    color: #45583a;
+}
+
+/* SCHEDULE TIMES */
+.timeValue {
+    font-size: 13px;
+    color: #627c49;
+    font-weight: 600;
+}
+
+/* RESPONSIVE DESIGN */
+@media screen and (max-width: 1100px) {
+    .attendanceContainer {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .attendanceContainer {
+        padding: 10px;
+        gap: 15px;
+    }
+
+    .employeeFullInfo {
+        padding: 12px;
+    }
+
+    .spreadsheetHeader,
+    .employeeRow {
+        grid-template-columns: 1.1fr 1.3fr 0.9fr 0.9fr;
+        gap: 5px;
+        padding: 12px 6px;
+    }
+
+    .spreadsheetHeader {
+        font-size: 9px;
+    }
+
+    .positionHeader,
+    .timeValue {
+        font-size: 10px;
+    }
+
+    .employeeName {
+        font-size: 11px;
+    }
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<link rel="stylesheet" href="styling/register_styling.css">
+	</head>
+    <body id="mainBody">
+		<div id="newEmployeeHeader">
+			<h1>Add New Employee</h1>
+		</div>
+
+		<div id="formContainer">
+			<h1 id="header">Personal Information Form</h1>
+			<form th:action ="@{/personalInfo}" th:object="${personalInfo}" method="POST">
+				<label class="label">First Name:</label>
+				<label class="nullLabel" th:if="${firstNameNull}">
+					Please enter a valid first name.
+				</label>
+				<br>
+        
+				<input type="text" th:field="*{firstName}" class="inputText"> <br> <br>
+
+        
+				<label class="label">Middle Name (Optional):</label> <br>
+				<input type="text" name="middleName" class="inputText"> <br> <br>
+		
+		
+				<label class="label">Last Name:</label>
+				<label class="nullLabel" th:if="${lastNameNull}">
+					Please enter a valid last name.
+				</label>
+				<br>
+				<input type="text" th:field="*{lastName}" class="inputText"> <br> <br>
+				
+				<label class="label">Gender: </label>	
+				<select name="gender">  
+					<option th:each="gender : ${genders}"		  
+					th:value="${gender.id}"
+		            th:text="${gender.label}">
+				</option>
+			</select>
+			<br><br>
+
+        
+			<label class="label">Birthday: </label>
+			<select name="birthMonth">
+				
+				<option th:each="month : ${months}" 
+				th:value="${month.id}"	
+				th:text="${month.label}">
+			</option>
+		</select>
+
+
+        <select id="days" name="birthDay">
+			<option th:each="day : ${days}"
+					th:text="${day}"
+					th:value="${day}"></option>
+			
+		</select>
+        <select id="years" name="birthYear">
+			<option 
+			th:each="year: ${years}"
+			th:text="${year}"
+			th:value="${year}"></option>			
+		</select>
+		<br><br>
+		
+		
+		<label class="label">Phone Number:</label>
+		<label class="nullLabel" th:if="${phoneNull}">
+			Please enter a valid phone number.
+		</label> <br>
+		<input type="text" th:field="*{contact}" class="inputText">
+		
+		<br> <br>
+		<label class="label">Email:</label>
+		<label class="nullLabel" th:if="${emailNull}">Please enter a valid email address.</label> 
+		<br>
+		
+		<input type="text" th:field="*{email}" class="inputText">
+		<br><br>
+        <button type="submit" id="submit">Next</button>
+		</form>
+		</div>
+        
+
+
+    </body>
+</html>

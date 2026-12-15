@@ -1,0 +1,54 @@
+<div class="department-container">
+
+    
+	<div id="selection">    
+		<form
+            th:action="@{/showEmployee}"
+			th:each="button : ${departments}"
+            method="GET"
+            onsubmit="loadEmployees(event, this)">
+
+			<input
+                type="hidden"
+                name="department"
+                th:value="${button.id}" />
+				
+				
+            <button
+                type="submit"
+                th:text="${button.label}"
+				class="deptButtons"
+				th:classappend="${button.id == selectedDepartment} ? ' selected' : ''">
+            </button>
+			<hr class="underline">
+        </form>
+		
+    </div>
+
+    
+	<div class="employee">
+		<div class="employeeInfo" th:each="employee : ${employees}">
+				<div id="cardHeader">
+					<div id="image"></div>
+					<div id="labelHeaders">
+						<label th:text="${employee.personalInformation.firstName}"></label> 
+						<label th:text="${employee.personalInformation.lastName}"></label> <br>
+						<label class="positionLabel" th:text="${employee.position}"></label>
+					</div>
+				</div> <br><br>
+				<label class="bodyLabel">Employee ID: </label>		  
+				<label class="textValue" th:text="${employee.id}"></label> <br>
+				<br>		
+				
+				<label class="bodyLabel">Contact: </label>			
+				<label class="textValue"th:text="${employee.personalInformation.contact}"></label> <br> <br>			
+				<label class="bodyLabel"> Email Address: </label>		
+				<label class="textValue" th:text="${employee.personalInformation.email}"></label>
+				
+				<div th:if="${employees} == null">
+					<label>No Employee</label>
+				</div>	
+		</div>
+    </div>
+
+</div>

@@ -1,0 +1,102 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #f4f7f4;
+    font-family: 'Avenir', sans-serif;
+    color: #333;
+    padding: 30px;
+	
+	display: flex;
+	justify-content: center;
+}
+
+/* Main Header */
+#header {
+    background: linear-gradient(135deg, #272727, #444);
+    width: 520px;
+    min-height: 55px;
+    font-size: 22px;
+    font-weight: 600;
+    font-family: 'Avenir', sans-serif;
+    color: white;
+    padding: 14px 25px;
+    text-align: right;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    letter-spacing: 0.5px;
+	
+	text-align: center;
+}
+
+/* Main Body */
+#mainBody {
+    display: block;
+    margin-top: 20px;
+}
+
+/* Department Header */
+.deptHeader {
+    font-family: 'Avenir Light', sans-serif;
+    background-color: rgb(205, 255, 149);
+    width: 520px;
+    min-height: 42px;
+    text-align: right;
+    padding: 10px 25px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    color: rgb(54, 67, 45);
+    font-size: 18px;
+    font-weight: 600;
+    box-shadow: 0 3px 7px rgba(0,0,0,0.05);
+}
+
+/* Divider Line */
+.line {
+    position: relative;
+    border: none;
+    border-top: 1px solid #d1d9d1;
+    width: 90%;
+    margin: 15px auto;
+}
+
+/* Employee Cards */
+.employeeModal {
+	display: flex;
+	justify-content: center;
+}
+
+#employees {
+    font-family: 'Avenir Light', sans-serif;
+    background-color: #ffffff;
+    width:250px;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 15px;
+    border-left: 5px solid rgb(123, 151, 99);
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#employees:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.10);
+}
+
+/* Position Header */
+#positionHeader {
+    font-size: 20px;
+    font-weight: 600;
+    color: #575757;
+    margin-bottom: 10px;
+}
+
+/* Employee First Name */
+#firstName {
+    font-size: 18px;
+    color: #303830;
+    font-weight: 500;
+    margin: 5px 0;
+}

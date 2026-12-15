@@ -1,0 +1,197 @@
+#mainBody {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    top: 150px;
+	
+	background: linear-gradient(to right, rgb(213, 237, 170), rgb(253, 245, 238));
+
+	
+	
+}
+#homeButton {
+    height: 43px;
+    width: 43px;
+
+    border-radius: 50%;
+    border: none;
+
+    background: linear-gradient(
+        145deg,
+        #e6ffc9,
+        #bde88d
+    );
+
+    color: #405b34;
+
+    font-size: 25px;
+    cursor: pointer;
+
+    box-shadow:
+        6px 6px 12px rgba(105, 140, 72, 0.22),
+        -6px -6px 12px rgba(255, 255, 255, 0.65);
+
+    transition: 0.25s ease;
+}
+
+#homeButton:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        8px 8px 15px rgba(105, 140, 72, 0.25),
+        -5px -5px 12px rgba(255, 255, 255, 0.7);
+}
+
+#homeButton:active {
+    transform: scale(0.95);
+
+    box-shadow:
+        inset 3px 3px 7px rgba(105, 140, 72, 0.2),
+        inset -3px -3px 7px rgba(255, 255, 255, 0.6);
+}
+.toggleButtons {
+    height: 50px;
+    width: 150px;
+
+    border-radius: 15px;
+	border: 2px solid rgb(255, 255, 255, 0.45);
+    background-color:rgb(210, 253, 154);
+    font-size: 20px;
+    font-family: 'Menlo';
+    color: rgb(0, 0, 0);
+	
+	box-shadow: 
+	2px 1px 5px rgb(185, 211, 133, 0.45),
+	-2px -1px 5px rgb(123, 123, 123, 0.45),
+	inset 3px 3px 2px rgb(255, 255, 255, 0.45),
+	inset -3px -3px 2px rgb(185, 211, 133, 0.45);
+	
+	transition: all 0.2s ease;
+
+}
+#formHeader{
+    padding-top: 20px;
+    text-align: center;
+
+    font-family:'Skia Black';
+    font-size: 90px;
+    letter-spacing: 5px;
+
+    height: 100px;
+    width: 100%;
+    color:rgb(210, 253, 154);
+	
+	
+
+	box-shadow: 
+	12px 12px 24px rgba(0,0,0,0.45),
+	-12px -12px 24px rgba(255,255,255,0.04),
+	inset 6px 6px 12px rgba(255,255,255,0.06),
+	inset -6px -6px 12px rgba(0,0,0, 0.25);
+    
+}
+
+#formDiv{
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background-color: rgb(0, 0, 0,0.8);
+    border-radius: 50px;
+    
+    height: 600px;
+    width: 700px;
+	
+	box-shadow: 
+	12px 12px 24px rgba(0,0,0,0.45),
+	-12px -12px 24px rgba(255,255,255,0.04),
+	inset 6px 6px 12px rgba(255,255,255,0.06),
+	inset -6px -6px 12px rgba(0,0,0, 0.25);
+	
+	border: 2px solid rgba(255,255,255,0.04);
+}
+.userInput{
+    text-align: center;
+    font-family: 'Avenir';
+    height: 26px;
+    border-radius: 15px;
+    color:rgb(73, 73, 73);
+
+}
+.dateTimeLabel {
+    font-family: 'Avenir';
+    font-size: 20px;
+    color: rgb(174, 174, 174);
+    margin-bottom: 5px;
+
+}
+.dateTimeValue {
+    font-family: 'Avenir';
+    font-size: 20px;
+    color: white;
+}
+
+.error {
+	position: absolute;
+	font-family: 'Arial';
+	color: rgb(232, 255, 184);
+}
+
+#punchOutDiv{
+
+    padding: 5px;
+    border-radius: 20px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color:rgb(73, 73, 73);
+    color:rgb(210, 253, 154);
+    font-size: 15px;
+    font-family: 'Menlo';
+    height: 100px;
+    width: 200px;
+
+}
+
+#punchInDiv{
+    
+    padding: 5px;
+    border-radius: 20px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color:rgb(73, 73, 73);
+    color:rgb(210, 253, 154);
+	
+    font-size: 15px;
+    font-family: 'Menlo';
+    height: 100px;
+    width: 200px;
+
+
+
+}
+#punchOutDiv.active {
+    display: flex;
+}
+#punchInDiv.active{
+    display:flex;
+}
+
+.toggleButtons:hover {
+	background-color:rgb(114, 138, 85);
+    cursor: pointer;
+
+}
+.toggleButtons.hidden {
+    display:none;
+}
+
+#buttonsDiv.hidden {
+    display: none;
+}

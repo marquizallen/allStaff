@@ -1,0 +1,42 @@
+
+
+***********************
+~~~~CONTROLLERS~~~~~~~~
+***********************
+
+- The Controllers package contains the application's Spring MVC controllers, responsible for
+handling incoming requests and coordinating interactions between the user interface and the application's
+underlying components.
+
+- All controller classes are annotated with Spring's @Controller annotation, allowing them to be detected
+through component scanning and registered as Spring-managed beans.
+
+- Controllers serve as the entry point for user interactions, processing requests, invoking appropriate 
+services, and returning the corresponding views or responses.
+
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~
+PACKAGE ORGANIZATION
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- The package is divided into the following subpackages based on their respective application
+responsibilities.
+	> MainViewControllers: manages the application's primary views and user interface navigation.
+	> FormsController: handles form submissions, including employee registration, attendance, and 
+	schedule creation.
+	> PayrollControllers: handles requests and operations related to the payroll system.
+	> ScheduleControllers: handles requests and operations related to the scheduling system.
+	> ConfirmationController: handles employee deactivation and reinstatement operations.
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+ADDITIONAL DOCUMENTATION
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- Important notes, implementation details, and controller-specific responsibilities are documented
+within their respective controller classes.
+
+- Refer to the individual class-level comments for additional information regarding specific
+functionalities and implementation considerations.
+

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="styling/dashItems_styling.css">
+    </head>
+	
+    <body id="mainBody">
+			
+		<form method="GET" action="/personalInfo">
+			<button type="submit" class="item" id="addEmployee">
+				Add New Employee
+			</button>
+		</form>
+        
+		<form method="GET" action="/clockIn">
+			<button class="item">
+				Clock In
+			</button>
+		</form>
+        
+		<form method="GET" action="/currentShift">
+			<button class="item">
+				Today's Shift
+			</button>
+		</form>
+		
+		
+		<form th:if="${weekId != null}"
+		      th:action="@{/weeklySchedule/{weekId}(weekId=${weekId})}"
+		      method="GET">
+		    <button class="item" type="submit">
+		        This Week's Schedule
+		    </button>
+		</form>
+
+		<form method="GET" action="/payroll_portal">
+			<button class="item"> 
+				Payroll Portal
+			</button>
+		</form>
+    
+		<script src="javascript/script/dashItems_script.js"></script>
+	</body>
+</html>

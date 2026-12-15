@@ -1,0 +1,850 @@
+
+/* ==========================================
+   ALLSTAFF - CLAYMORPHISM THEME
+   Pastel Pistachio / Spring Green
+========================================== */
+
+
+/* ==========================================
+   1. GLOBAL STYLING
+========================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+#mainBody {
+    background: linear-gradient(
+        to bottom,
+        rgb(213, 237, 170),
+        rgb(210, 253, 154)
+    );
+
+    color: #405B35;
+    font-family: 'Avenir', sans-serif;
+
+    min-height: 100vh;
+}
+
+
+/* ==========================================
+   2. NAVIGATION
+========================================== */
+
+#navigation {
+    height: 80px;
+    padding: 0 5%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: #E8F4D5;
+
+    box-shadow:
+        6px 6px 14px #A8C58C,
+        -6px -6px 14px #F0FFD9;
+
+    position: relative;
+    z-index: 5;
+}
+
+#brand h1 {
+    font-size: 27px;
+    color: #405B35;
+    letter-spacing: 1px;
+}
+
+#brand span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #718476;
+}
+
+
+/* USER PROFILE */
+
+#userDiv {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+#userDetails {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+
+    font-size: 13px;
+}
+
+#userDetails label:first-child {
+    color: #405B35;
+    font-weight: bold;
+}
+
+#userDetails label:last-child {
+    color: #718476;
+    font-size: 12px;
+}
+
+#profilePictureDash {
+    width: 45px;
+    height: 45px;
+
+    border-radius: 50%;
+
+    background-image: url('/static/IMAGES/DEFAULT_PROFILE_PIC.png');
+    background-size: cover;
+    background-position: center;
+
+    border: 3px solid #E8F4D5;
+
+    box-shadow:
+        3px 3px 7px #A8C58C,
+        -3px -3px 7px #F0FFD9;
+}
+
+
+/* ==========================================
+   3. PAGE HEADER
+========================================== */
+
+#pageHeader {
+    padding: 40px 5% 30px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#pageHeader h1 {
+    font-size: 30px;
+    color: #405B35;
+
+    margin: 6px 0;
+}
+
+#pageHeader p {
+    color: #647B55;
+    font-size: 13px;
+}
+
+.pageSubtitle {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: bold;
+
+    color: #567D45;
+}
+
+
+/* ==========================================
+   4. CLAYMORPHISM BUTTONS
+========================================== */
+
+#homeButton,
+.updateButton,
+#submitButton {
+
+    border: none;
+    border-radius: 13px;
+
+    background: #E8F4D5;
+    color: #405B35;
+
+    font-family: 'Avenir', sans-serif;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        5px 5px 10px #A8C58C,
+        -5px -5px 10px #F0FFD9;
+
+    transition: all 0.2s ease;
+}
+
+
+/* Dashboard Button */
+
+#homeButton {
+    padding: 13px 20px;
+    font-size: 13px;
+}
+
+
+/* Update Calendar Button */
+
+.updateButton {
+    padding: 13px 22px;
+    margin-top: 22px;
+    font-size: 13px;
+}
+
+
+/* Submit Button */
+
+#submitButton {
+    padding: 15px 28px;
+
+    background: linear-gradient(
+        135deg,
+        #B7E58A,
+        #9EDB72
+    );
+
+    color: #36552C;
+
+    font-size: 14px;
+}
+
+
+/* Button Hover */
+
+#homeButton:hover,
+.updateButton:hover,
+#submitButton:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        7px 7px 13px #A8C58C,
+        -7px -7px 13px #F0FFD9;
+}
+
+
+/* Button Active */
+
+#homeButton:active,
+.updateButton:active,
+#submitButton:active {
+
+    transform: translateY(1px);
+
+    box-shadow:
+        inset 4px 4px 7px #A8C58C,
+        inset -4px -4px 7px #F0FFD9;
+}
+
+
+/* ==========================================
+   5. MAIN CONTENT
+========================================== */
+
+#mainContent {
+    padding: 0 5% 50px;
+}
+
+
+/* ==========================================
+   6. MAIN CLAY CARDS
+========================================== */
+
+#calendarGenerator,
+#scheduleSection {
+
+    background: #E8F4D5;
+
+    border-radius: 22px;
+    border: 1px solid #D8EAC2;
+
+    padding: 27px;
+
+    box-shadow:
+        9px 9px 18px #A8C58C,
+        -9px -9px 18px #F0FFD9;
+}
+
+#calendarGenerator {
+    margin-bottom: 35px;
+}
+
+
+/* ==========================================
+   7. SECTION HEADINGS
+========================================== */
+
+.sectionHeading,
+#scheduleHeading {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 22px;
+}
+
+.sectionHeading h2,
+#scheduleHeading h2 {
+
+    color: #405B35;
+    font-size: 19px;
+}
+
+.sectionHeading p,
+#scheduleHeading p {
+
+    font-size: 12px;
+    color: #718476;
+
+    margin-top: 5px;
+}
+
+.sectionIcon {
+    font-size: 26px;
+}
+
+
+/* ==========================================
+   8. DATE RANGE SELECTORS
+========================================== */
+
+.dateInputs {
+    display: flex;
+    align-items: end;
+
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.dateField {
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.dateField > label {
+    color: #56715E;
+
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.dateSelects {
+    display: flex;
+    gap: 8px;
+}
+
+.dateSelects select {
+
+    background: #E1EFD0;
+    color: #405B35;
+
+    border: none;
+    border-radius: 10px;
+
+    padding: 12px 10px;
+
+    font-family: 'Avenir', sans-serif;
+    font-size: 12px;
+
+    cursor: pointer;
+    outline: none;
+
+    box-shadow:
+        inset 4px 4px 7px #B7CEA0,
+        inset -4px -4px 7px #F4FFE8;
+}
+
+.dateSelects select:focus {
+    outline: 2px solid #9BCB70;
+}
+
+.dateDivider {
+    padding-bottom: 10px;
+    color: #567D60;
+    font-size: 18px;
+}
+
+
+/* ==========================================
+   9. SCHEDULE LEGEND
+========================================== */
+
+.scheduleLegend {
+    color: #718476;
+
+    font-size: 11px;
+
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.legendDot {
+    display: inline-block;
+
+    height: 8px;
+    width: 8px;
+
+    border-radius: 50%;
+
+    background-color: #8FCB65;
+}
+
+
+/* ==========================================
+   10. CALENDAR CONTAINER
+========================================== */
+
+#calendarContainer {
+
+    width: 100%;
+	height: 500px;
+
+    overflow-x: auto;
+	overflow-y: auto;
+
+    border-radius: 15px;
+
+    box-shadow:
+        inset 4px 4px 9px #B7CEA0,
+        inset -4px -4px 9px #F0FFD9;
+}
+
+#calendarGrid {
+    min-width: max-content;
+
+    display: grid;
+    grid-template-columns: 230px max-content;
+}
+
+
+/* ==========================================
+   11. CALENDAR DATE HEADERS
+========================================== */
+
+.employeeHeader {
+
+    grid-column: 1;
+    grid-row: 1;
+
+    width: 230px;
+    height: 65px;
+
+    display: flex;
+    align-items: center;
+
+    padding-left: 20px;
+
+    background: #DCECC9;
+
+    color: #567D45;
+
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.dateHeaders {
+
+    grid-column: 2;
+    grid-row: 1;
+
+    display: flex;
+    position: static;
+}
+
+.dateHeader {
+
+    width: 170px;
+    min-width: 170px;
+    min-height: 65px;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    gap: 4px;
+
+    background: #DCECC9;
+
+    border-left: 1px solid #C5DAB0;
+
+    color: #718476;
+
+    font-size: 11px;
+}
+
+.dateHeader strong {
+    color: #405B35;
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   12. EMPLOYEE ROWS
+========================================== */
+
+.employeeRows {
+
+    grid-column: 1 / -1;
+    grid-row: 2;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.employeeRow {
+
+    display: flex;
+
+    border-top: 1px solid #C5DAB0;
+}
+
+
+/* ==========================================
+   13. EMPLOYEE INFORMATION
+========================================== */
+
+.employeeInfo {
+
+    width: 230px;
+    min-width: 230px;
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+    padding: 15px;
+
+    position: sticky;
+    left: 0;
+
+    z-index: 2;
+
+    background: #E8F4D5;
+
+    border-right: 1px solid #C5DAB0;
+}
+
+
+/* Employee Initials */
+
+.employeeInitials {
+
+    width: 40px;
+    height: 40px;
+
+    min-width: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #D5EDAA;
+
+    color: #405B35;
+
+    font-weight: bold;
+    font-size: 12px;
+
+    box-shadow:
+        4px 4px 8px #A8C58C,
+        -4px -4px 8px #F0FFD9;
+}
+
+
+/* Employee Details */
+
+.employeeDetails {
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.employeeDetails strong {
+
+    font-size: 12px;
+    color: #405B35;
+}
+
+.employeeDetails span {
+
+    font-size: 10px;
+    color: #567D45;
+}
+
+.employeeDetails small {
+
+    font-size: 10px;
+    color: #849689;
+}
+
+
+/* ==========================================
+   14. EMPLOYEE SCHEDULE CELLS
+========================================== */
+
+.employeeDates {
+    display: flex;
+}
+
+.calendar {
+
+    width: 170px;
+    min-width: 170px;
+
+    min-height: 190px;
+
+    padding: 13px;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+
+    background: #E8F4D5;
+
+    border-left: 1px solid #C5DAB0;
+}
+
+
+/* Alternating Calendar Colors */
+
+.calendar:nth-child(even) {
+    background: #DFEFCB;
+}
+
+
+/* Shift Label */
+
+.shiftLabel {
+
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+
+    color: #567D45;
+
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    margin-bottom: 3px;
+}
+
+
+/* Time Labels */
+
+.calendar label {
+
+    color: #718476;
+
+    font-size: 9px;
+    font-weight: bold;
+
+    letter-spacing: 0.5px;
+}
+
+
+/* Time Dropdowns */
+
+.calendar select {
+
+    width: 100%;
+
+    background: #E1EFD0;
+    color: #405B35;
+
+    border: none;
+    border-radius: 9px;
+
+    padding: 9px 6px;
+
+    font-family: 'Avenir', sans-serif;
+    font-size: 11px;
+
+    outline: none;
+    cursor: pointer;
+
+    box-shadow:
+        inset 4px 4px 7px #B7CEA0,
+        inset -4px -4px 7px #F4FFE8;
+
+    transition: all 0.2s ease;
+}
+
+.calendar select:focus {
+    outline: 2px solid #9BCB70;
+}
+
+
+/* ==========================================
+   15. SUBMIT FOOTER
+========================================== */
+
+#submitFooter {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-top: 27px;
+
+    gap: 15px;
+}
+
+#submitFooter strong {
+
+    color: #405B35;
+    font-size: 14px;
+}
+
+#submitFooter p {
+
+    color: #718476;
+
+    font-size: 11px;
+
+    margin-top: 5px;
+}
+
+
+/* ==========================================
+   16. SCROLLBAR STYLING
+========================================== */
+
+#calendarContainer::-webkit-scrollbar {
+    height: 10px;
+}
+
+#calendarContainer::-webkit-scrollbar-track {
+
+    background: #DCECC9;
+
+    border-radius: 10px;
+}
+
+#calendarContainer::-webkit-scrollbar-thumb {
+
+    background: #A8C58C;
+
+    border-radius: 10px;
+
+    border: 2px solid #DCECC9;
+}
+
+#calendarContainer::-webkit-scrollbar-thumb:hover {
+    background: #8EBB70;
+}
+
+
+/* ==========================================
+   17. RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 700px) {
+
+    #navigation {
+        padding: 0 20px;
+        height: 70px;
+    }
+
+    #brand h1 {
+        font-size: 22px;
+    }
+
+    #pageHeader {
+
+        padding: 25px 20px;
+
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    #pageHeader h1 {
+        font-size: 22px;
+    }
+
+    #pageHeader p {
+        font-size: 11px;
+    }
+
+    #homeButton {
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    #mainContent {
+        padding: 0 15px 30px;
+    }
+
+    #calendarGenerator,
+    #scheduleSection {
+
+        padding: 17px;
+        border-radius: 18px;
+    }
+
+    .dateInputs {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .dateDivider {
+        display: none;
+    }
+
+    .dateSelects {
+        flex-wrap: wrap;
+    }
+
+    .sectionHeading h2,
+    #scheduleHeading h2 {
+        font-size: 16px;
+    }
+
+    .scheduleLegend {
+        font-size: 9px;
+    }
+
+    #submitFooter {
+
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #submitButton {
+        width: 100%;
+    }
+
+}
+
+
+/* ==========================================
+   18. EXTRA SMALL SCREENS
+========================================== */
+
+@media (max-width: 400px) {
+
+    #userDetails {
+        font-size: 11px;
+    }
+
+    #profilePictureDash {
+        width: 38px;
+        height: 38px;
+    }
+
+    #pageHeader {
+        flex-direction: column;
+    }
+
+    .dateSelects select {
+        padding: 10px 6px;
+        font-size: 11px;
+    }
+
+}

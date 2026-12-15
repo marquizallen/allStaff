@@ -1,0 +1,177 @@
+.simulate {
+	color:  rgb(210, 253, 154);
+	font-family: 'Menlo';
+	font-size: 18px;
+	background-color: transparent;
+	height: 100%;
+	border-radius: 15px;
+	
+	
+	
+}
+.fastForward {
+	font-size:20px;
+	height: 100%;
+	width: 100%;
+	border-radius: 100%;
+	
+	color:rgb(210, 253, 154);
+	font-family: 'Menlo';
+	
+	background-color: transparent;
+	
+}
+
+.dateTime {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 10px;
+	position: relative;
+	right: 20%;
+	
+	
+	border-radius: 25px;
+	font-family: 'Avenir Light';
+	font-size: 20px;
+	height: 40px;
+	
+	background-color: rgb(31, 32, 32);
+	color:rgb(210, 253, 154);
+	margin-right: 20px;
+}
+.updateTime {
+
+	border-radius: 25px;
+	font-family: 'Avenir Light';
+	font-size: 20px;
+	height: 40px;
+
+	background-color: rgb(31, 32, 32);
+	color:rgb(210, 253, 154);
+	margin-right: 20px;	
+	
+}
+.dateTimeLabel {
+	color: gray;
+	font-size: 15px;
+	margin-right: 10px;
+}
+
+#header {
+    background: linear-gradient(to right, rgb(254, 255, 253),rgb(164, 216, 118));
+    height:150px;
+    width: 100%;
+
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: rgb(0, 0, 0);
+    font-family: 'Skia Black';
+
+    font-size: 50px;
+    word-spacing: 5%;
+
+}
+#sidebarMenu {
+    padding-top: 15px;
+    background-color: rgb(88, 88, 88);
+    width: 15%;
+    height: 710px;
+    flex-shrink: 0;
+}
+.sidebarButton {
+    padding-left: 13px;
+    display: flex;
+    align-items: center;
+    font-family: 'Menlo';
+    color: rgb(210, 253, 154);
+
+    margin-bottom: 30px;
+    height: 50px;
+    background-color: transparent;
+
+    transition: all 0.3s ease;
+
+}
+#navigation {
+    padding-top: 10px;
+    display: flex; 
+    
+    flex-direction: row-reverse;
+    height: 70px;
+    background-color: rgb(5, 5, 5);
+    
+
+}
+#searchBar {
+    padding-top: 5px;
+
+    font-size: 15px;
+    font-family: 'Avenir';
+
+    text-align: center;
+    border-radius: 15px;
+    margin-right: 10%;
+    width: 300px;
+    height: 50px;
+}
+#profilePictureDash {
+	background-image: url('/IMAGES/DEFAULT_PROFILE_PIC.png');
+	background-size: 100%;
+	height: 50px;
+	width: 50px;
+	
+	border-radius: 100%;
+}
+
+#userDiv {
+	
+    margin-right: 50px;
+
+    display: flex;
+    align-items: center;
+    color: white;
+    font-family: 'Avenir';
+	font-size:  20px;
+	
+	gap: 8px;
+	
+
+}
+#contentContainer{
+    display: flex;
+    flex-wrap: wrap;
+    padding-top: 15px;
+    padding-left: 15px;
+    background-color: rgb(244, 250, 255);
+    height: 710px;
+    width: 100%;
+	gap: 2%;
+
+	overflow-y: auto; /* ONLY this area scrolls */ 
+	overflow-x: hidden;
+
+
+}
+#mainContainer{
+    flex-shrink: 0;
+    display: flex;
+   
+}
+
+/* HOVER */
+.sidebarButton:hover {
+    cursor: pointer;
+    background-color:rgb(210, 253, 154);
+    color: black;
+    padding-left: 30px;
+
+}
+.fastForward:hover{
+	cursor:pointer;
+}
+.simulate:hover {
+	cursor: pointer;
+}

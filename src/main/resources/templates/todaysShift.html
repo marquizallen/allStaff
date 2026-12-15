@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<link href="/styling/todaysShift.css" rel="stylesheet">
+	</head> 
+<div>		
+	<div id="header">
+		<label> Schedule for: </label>
+		<label th:text="*{currentDate}">January 24, 2026</label>
+	</div>
+	
+		
+	<h1 class="deptHeader">Management</h1>
+	<div class="employeeModal">		
+	<div
+	th:each="schedule : ${schedules}"
+	th:if="${schedule != null 			 
+		and schedule.startTime != null          
+		and schedule.employmentInformation != null        
+		and schedule.employmentInformation.department == 'MGMT'}"
+		id="employees">
+	
+	<label th:text="${schedule.employmentInformation.position}"></label> <br>		
+	<strong id="lastName" th:text="${schedule.personalInformation.lastName} + ', '"></strong>
+	<label id="firstName" th:text="${schedule.personalInformation.firstName}"> </label>
+	
+    <br><br>
+
+    <label>Time Start: </label>
+    <label th:text="${schedule.getFormattedStartTime}"></label>
+    <br>
+	
+	<label>Time End: </label>
+	<label th:text="${schedule.getFormattedEndTime}"></label> 
+	<br><br>
+	</div>
+	</div>
+
+
+	<h1 class="deptHeader">Electronics</h1>
+	<div class="employeeModal">	
+	<div th:each="schedule : ${schedules}"
+	th:if="${schedule != null            
+		and schedule.startTime != null             
+		and schedule.employmentInformation.department == 'ELEC'}" 
+		id="employees">
+
+	<label th:text="${schedule.employmentInformation.position}"></label> <br>	
+	<strong id="lastName" th:text="${schedule.personalInformation.lastName} + ', '"></strong>
+    <label id="firstName" th:text="${schedule.personalInformation.firstName}"></label>
+    <br><br>
+
+	<label>Time Start: </label>  
+	<label th:text="${schedule.getFormattedStartTime}"></label>
+	<br>
+	<label>Time End: </label>
+	<label th:text="${schedule.getFormattedEndTime}"></label> 
+    <br><br>
+	</div>
+	</div>
+	
+
+	<h1 class="deptHeader">Front End</h1>
+
+	<div class="employeeModal">	
+	<div 
+	th:each="schedule : ${schedules}" 
+	th:if="${schedule != null     
+		and schedule.startTime != null      
+		and schedule.employmentInformation != null      
+		and schedule.employmentInformation.department == 'FRONT'}"
+     id="employees">
+	 
+	 <label th:text="${schedule.employmentInformation.position}"></label> <br>	
+    <strong id="lastName" th:text="${schedule.personalInformation.lastName} + ', '"></strong>
+    <label id="firstName" th:text="${schedule.personalInformation.firstName}"> </label>
+
+    <br><br>
+	
+    <label>Time Start: </label>
+    <label th:text="${schedule.getFormattedStartTime}"></label>
+    <br>
+    
+	<label>Time End: </label>
+    <label th:text="${schedule.getFormattedEndTime}"></label>
+    <br><br>
+	</div>
+	</div>
+
+
+	<h1 class="deptHeader">Hardware</h1>
+
+	<div class="employeeModal">	
+	<div th:each="schedule : ${schedules}"
+     th:if="${schedule != null
+		and schedule.startTime != null
+		and schedule.employmentInformation != null          
+		and schedule.employmentInformation.department == 'HARD'}"
+     id="employees">
+
+	 <label th:text="${schedule.employmentInformation.position}"></label> <br>	
+    <strong id="lastName" th:text="${schedule.personalInformation.lastName} + ', '"></strong>
+    <label id="firstName" th:text="${schedule.personalInformation.firstName}"></label>
+    <br><br>
+
+    <label>Time Start: </label>
+    <label th:text="${schedule.getFormattedStartTime}">5:00AM</label>
+    <br>
+
+    <label>Time End: </label>
+    <label th:text="${schedule.getFormattedEndTime}">3:00PM</label>
+
+    <br><br>
+</div>
+</div>
+
+
+<h1 class="deptHeader">Appliances</h1>
+<div class="employeeModal">	
+<div th:each="schedule : ${schedules}"
+     th:if="${schedule != null
+		     and schedule.startTime != null 
+             and schedule.employmentInformation != null 
+             and schedule.employmentInformation.department == 'APP'}"
+     id="employees">
+
+
+    <br>
+
+    <strong
+        id="firstName"
+        th:text="${schedule.personalInformation.lastName} + ', '">
+    </strong>
+
+    <label
+        id="firstName"
+        th:text="${schedule.personalInformation.firstName}">
+    </label>
+
+    <br><br>
+
+    <label>Time Start: </label>
+    <label th:text="${schedule.getFormattedStartTime}"></label>
+    <br>
+
+    <label>Time End: </label>
+    <label th:text="${schedule.getFormattedEndTime}"></label>
+
+    <br><br>
+</div>
+</div>
+
+<h1 class="deptHeader">Stock Room</h1>
+<div class="employeeModal">	
+<div th:each="schedule : ${schedules}"
+     th:if="${schedule != null 
+             and schedule.employmentInformation != null 
+             and schedule.employmentInformation.department == 'STOCK'}"
+     id="employees">
+    <br>
+	<label th:text="${schedule.employmentInformation.position}"></label> <br>	
+    <strong
+        id="firstName"
+        th:text="${schedule.personalInformation.lastName} + ', '">
+    </strong>
+
+    <label
+        id="firstName"
+        th:text="${schedule.personalInformation.firstName}">
+    </label>
+
+    <br><br>
+
+    <label>Time Start: </label>
+    <label th:text="${schedule.getFormattedStartTime}"></label>
+    <br>
+
+    <label>Time End: </label>
+    <label th:text="${schedule.getFormattedEndTime}"></label>
+
+    <br><br>
+</div>
+</div>
+
+<h1 class="deptHeader">Custodian</h1>
+<div class="employeeModal">	
+<div th:each="schedule : ${schedules}"
+     th:if="${schedule != null
+		and schedule.startTime != null 
+		and schedule.employmentInformation != null     
+		and schedule.employmentInformation.department == 'CUST'}"
+     id="employees">
+
+    <label th:text="${schedule.employmentInformation.position}"></label> <br>	
+    <br>
+    <strong id="firstName" th:text="${schedule.personalInformation.lastName} + ', '"></strong>
+    <label id="firstName" th:text="${schedule.personalInformation.firstName}"></label>
+
+    <br><br>
+
+    <label>Time Start: </label>
+    <label th:text="${schedule.getFormattedStartTime}"></label>
+    <br>
+
+    <label>Time End: </label>
+    <label th:text="${schedule.getFormattedEndTime}"></label>
+
+    <br><br>
+
+	</div>
+</div>
+
+
+

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<link href="/styling/clockInPage.css" rel="stylesheet">	
+	</head>
+	
+	<body id="mainBody">
+		
+		<div id="formDiv"> 
+			
+			<form method="GET" action="/dashboard">
+					            <button id="homeButton" type="submit">
+					               &#8962;
+					            </button>
+					        </form>	
+		
+			<h1 id="formHeader">AllStaff</h1>			
+			<p class="error"th:if="${notScheduled == true}">
+				Employee is not scheduled
+			</p>
+			<p class="error" th:if="${tooEarly} == true">
+				It's too early to punch in. Please try again
+			</p>
+
+				
+			<div id="buttonsDiv">
+				<button class="toggleButtons" id="clockInButton">Clock In</button>
+				<br> <br>
+				<button class="toggleButtons" id="clockOutButton">Clock Out</button>
+			</div> 
+
+
+		
+			<div id="punchInDiv">
+				<label> Punch In: </label>
+				<form method="POST" th:action="@{/punchIn}">
+					<input class="userInput" type="text" name="text"> <br> <br>
+					<button class="cancelPunch" type="button">Cancel</button>
+					<input type="submit" value="Clock In">
+				</form>		
+			</div>
+
+		
+			<div id="punchOutDiv">
+				<label>Punch Out: </label>
+				<form method="POST" th:action="@{/punchOut}">
+					<input class="userInput" type="text" name="text"> <br><br>
+					<button class="cancelPunch" type="button">Cancel</button>		
+					<input type="submit" value="Clock Out"> 
+				</form>
+			</div>
+
+		<br> <br>
+		<label class="dateTimeLabel">Current Time:</label>
+		<label class="dateTimeValue" th:text="${timeNow}">5:00AM</label>
+		<br>
+
+		<label class="dateTimeLabel">Current Date:</label>
+		<label class="dateTimeValue" th:text="${dateNow}">2026/05/01</label>
+	</div>	
+		
+	<script src="javascript/script/clock_in_script.js" ></script>	
+</body>
+</html>

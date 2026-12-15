@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<link rel="stylesheet" href="/styling/logInStyling.css">
+	</head>
+	<body id="fullBody">
+		<div id="inputPositioning">	
+			<div id="formsContainer">	
+				<div id="logo">AllStaff</div> <br> <br><br>
+				<form method="POST" th:action="@{/login}">
+					
+					<label class="inputLabel" for="username">Username: </label> <br>
+					<input class="textInput" type="text" name="username" id="username"><br><br><br>
+					
+					<label class="inputLabel" for="password">Password: </label> <br>
+					<input class="textInput" type="password" name="password" id="password"><br> <br><br>
+					
+					<input class="loginBtn" type="submit" value="Log In">
+					
+				</form>
+			</div>
+		</div>		
+	</body>
+</html>
+

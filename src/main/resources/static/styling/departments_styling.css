@@ -1,0 +1,112 @@
+.department-container {
+	display: block;
+	width: 100%;
+	padding: 5px;
+}
+
+#cardHeader {
+	display: flex;
+	align-items: center;
+
+}
+#labelHeaders {
+	display: block;
+	margin-left: 15px;
+	font-size: 20px;
+	color: white;
+	font-family: 'Menlo';
+}
+.positionLabel {
+	color: rgb(141, 141, 141);
+	font-style: italic;
+	font-size: 16px;
+	font-weight: lighter;
+}
+.bodyLabel {
+	color: rgb(117, 117, 117);
+	font-family:'Menlo';
+	font-size: 15px;
+}
+.textValue {
+	color: white;
+	font-family: 'Menlo';
+	font-size: 17px;
+}
+
+#image {
+	height: 80px;
+	width: 80px;
+	border-radius: 100%;
+	
+	background-image: url('/IMAGES/DEFAULT_PROFILE_PIC.png');
+	background-size: 101%;
+
+}
+
+
+
+#selection {
+	padding: 5px;
+	display: flex;
+	justify-content: center;
+	gap: 5%;
+
+}
+.deptButtons {
+	font-family: 'Avenir';
+	font-size: 22px;
+	color: rgb(97, 98, 96);
+	border-style: solid;
+	border-color: transparent;
+	border-width: 2px;
+	background-color: transparent;
+	transition: all 0.2s ease;
+}
+.underline {
+	border-width: 2px;
+	border-style: solid;
+	color: transparent;
+	width: 50px;
+	transition: all 0.5s ease;
+}
+
+.employee {
+	display: flex;
+	gap: 20px;
+}
+
+.employeeInfo {
+	position: relative;
+	top: 50px;
+	
+	animation:cardEntry 0.5s ease forwards;
+	opacity: 0;
+	padding: 15px;
+	height: 250px;
+	width: 500px;
+	border-radius: 20px;
+	background-image: linear-gradient(to right, rgb(6, 7, 7), rgb(23, 23, 24));
+}
+
+.deptButtons:hover {
+	cursor: pointer;
+	color:rgb(0, 0, 0);
+}
+.deptButtons:hover + .underline {
+	color: rgb(132, 160, 98);
+}
+.deptButtons.selected + .underline {
+	color: rgb(132, 160, 98);
+	
+}
+
+@keyframes cardEntry {
+	0% {
+		opacity: 0;
+		top: 30px;
+	}
+	100% {
+		opacity: 1;
+		top: 0px;
+	}
+}

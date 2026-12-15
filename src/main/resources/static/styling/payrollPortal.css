@@ -1,0 +1,584 @@
+
+/* ======================================
+   ALLSTAFF COLOR PALETTE
+====================================== */
+
+:root {
+    --sage-light: #D5EDAA;
+    --lime-light: #D2FD9A;
+    --sage-medium: #B8D98B;
+    --sage-header: #A9C77D;
+
+    --cream: #F3F9E9;
+    --cream-green: #EAF4D9;
+
+    --olive-text: #526442;
+    --olive-dark: #405333;
+
+    --shadow-green: rgba(110, 140, 75, 0.18);
+}
+
+
+/* ======================================
+   BODY
+====================================== */
+
+body {
+    margin: 0;
+    padding: 0;
+
+    min-height: 100vh;
+
+    background: var(--cream);
+
+    font-family: 'Avenir Light', sans-serif;
+}
+
+
+/* ======================================
+   NAVIGATION
+====================================== */
+
+#navigation {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 10px 35px;
+
+    height: 75px;
+
+    box-sizing: border-box;
+
+    background: linear-gradient(
+        to bottom,
+        #D5EDAA,
+        #D2FD9A
+    );
+
+    box-shadow:
+        0 6px 15px rgba(110, 140, 75, 0.15),
+        inset 0 -2px 5px rgba(110, 140, 75, 0.08);
+}
+
+
+/* ======================================
+   USER MENU
+====================================== */
+
+#userMenu {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 10px 18px;
+
+    background: linear-gradient(
+        145deg,
+        #EAF4D9,
+        #D5EDAA
+    );
+
+    color: var(--olive-text);
+
+    font-size: 17px;
+
+    font-family: 'Avenir Light', sans-serif;
+
+    font-weight: bold;
+
+    border-radius: 15px;
+
+    box-shadow:
+        5px 5px 12px rgba(110, 140, 75, 0.15),
+        -4px -4px 10px rgba(255, 255, 255, 0.7);
+}
+
+
+/* ======================================
+   ALLSTAFF LOGO
+====================================== */
+
+#allStaffHeader {
+    color: var(--olive-text);
+
+    font-family: 'Skia Black', sans-serif;
+
+    letter-spacing: 7px;
+
+    font-size: 24px;
+
+    margin: 0;
+
+    text-shadow:
+        2px 2px 4px rgba(110, 140, 75, 0.15);
+}
+
+
+/* ======================================
+   PAGE HEADER
+====================================== */
+
+#header2 {
+    position: relative;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 15px 30px;
+
+    min-height: 90px;
+
+    box-sizing: border-box;
+
+    background: linear-gradient(
+        145deg,
+        #EAF4D9,
+        #D5EDAA
+    );
+
+    color: var(--olive-text);
+
+    box-shadow:
+        0 5px 12px rgba(110, 140, 75, 0.12);
+}
+
+
+/* ======================================
+   PORTAL TITLE
+====================================== */
+
+#portalHeader {
+    color: var(--olive-dark);
+
+    padding: 10px 20px;
+
+    font-family: 'Menlo', monospace;
+
+    font-size: 28px;
+
+    letter-spacing: 1px;
+
+    margin: 0;
+
+    text-shadow:
+        2px 2px 4px rgba(110, 140, 75, 0.12);
+}
+
+
+/* ======================================
+   HOME BUTTON
+====================================== */
+
+#homeButton {
+    position: absolute;
+
+    left: 5%;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    height: 48px;
+    width: 48px;
+
+    font-size: 25px;
+
+    color: var(--olive-dark);
+
+    border: none;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        145deg,
+        #E9FFD0,
+        #B8D98B
+    );
+
+    box-shadow:
+        6px 6px 12px rgba(110, 140, 75, 0.2),
+        -5px -5px 12px rgba(255, 255, 255, 0.7),
+        inset 2px 2px 4px rgba(255, 255, 255, 0.5);
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+#homeButton:hover {
+    background: linear-gradient(
+        145deg,
+        #D2FD9A,
+        #B8D98B
+    );
+
+    box-shadow:
+        8px 9px 15px rgba(110, 140, 75, 0.23),
+        -4px -4px 10px rgba(255, 255, 255, 0.7);
+}
+
+#homeButton:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+
+/* ======================================
+   MAIN CONTENT
+====================================== */
+
+#payrollContents {
+    display: flex;
+
+    justify-content: center;
+    align-items: flex-start;
+
+    flex-wrap: wrap;
+
+    gap: 30px;
+
+    padding: 45px 25px;
+}
+
+
+/* ======================================
+   PAYROLL CARD
+====================================== */
+
+#weeklyPayDiv {
+    display: flex;
+
+    flex-direction: column;
+
+    width: 500px;
+
+    min-height: 230px;
+
+    box-sizing: border-box;
+
+    padding: 25px;
+
+    border-radius: 28px;
+
+    background: linear-gradient(
+        145deg,
+        #D5EDAA,
+        #D2FD9A
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.45);
+
+    box-shadow:
+        10px 10px 20px rgba(110, 140, 75, 0.18),
+        -8px -8px 18px rgba(255, 255, 255, 0.75),
+        inset 2px 2px 5px rgba(255, 255, 255, 0.5);
+
+    transition: all 0.3s ease;
+}
+
+
+/* CARD HOVER */
+
+#weeklyPayDiv:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+        13px 15px 25px rgba(110, 140, 75, 0.22),
+        -7px -7px 16px rgba(255, 255, 255, 0.8),
+        inset 2px 2px 5px rgba(255, 255, 255, 0.6);
+}
+
+
+/* ======================================
+   PAYROLL CARD HEADER
+====================================== */
+
+.payrollCardHeader {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 25px;
+}
+
+
+/* EYEBROW TEXT */
+
+.payrollEyebrow {
+    font-family: 'Menlo', monospace;
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+
+    font-weight: bold;
+
+    color: #81916C;
+}
+
+
+/* DOLLAR ICON */
+
+.payrollIcon {
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    height: 40px;
+    width: 40px;
+
+    border-radius: 13px;
+
+    background: linear-gradient(
+        145deg,
+        #EFFFD8,
+        #B8D98B
+    );
+
+    color: var(--olive-dark);
+
+    font-family: 'Menlo', monospace;
+
+    font-size: 22px;
+
+    font-weight: bold;
+
+    box-shadow:
+        4px 4px 9px rgba(110, 140, 75, 0.15),
+        -3px -3px 7px rgba(255, 255, 255, 0.7);
+}
+
+
+/* ======================================
+   WEEK INFORMATION
+====================================== */
+
+.weekInformation {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+
+/* WEEK ID LABEL */
+
+#weekIdLabel {
+    font-size: 12px;
+
+    font-family: 'Menlo', monospace;
+
+    letter-spacing: 2px;
+
+    font-weight: bold;
+
+    color: #81916C;
+}
+
+
+/* WEEK ID VALUE */
+
+#weekIdValue {
+    font-size: 25px;
+
+    font-family: 'Menlo', monospace;
+
+    font-weight: bold;
+
+    color: var(--olive-dark);
+
+    text-decoration: none;
+
+    width: fit-content;
+
+    transition: all 0.2s ease;
+}
+
+#weekIdValue:hover {
+    color: #789B4D;
+
+    text-decoration: underline;
+
+    text-underline-offset: 5px;
+}
+
+
+/* ======================================
+   PAYROLL DATES
+====================================== */
+
+#datesDiv {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    margin-top: 5px;
+    margin-bottom: 20px;
+
+    padding: 15px;
+
+    border-radius: 15px;
+
+    background: linear-gradient(
+        145deg,
+        #F3F9E9,
+        #EAF4D9
+    );
+
+    box-shadow:
+        inset 3px 3px 6px rgba(110, 140, 75, 0.08),
+        inset -3px -3px 6px rgba(255, 255, 255, 0.8);
+}
+
+
+/* DATE LABEL */
+
+.datesLabel {
+    font-size: 11px;
+
+    font-family: 'Menlo', monospace;
+
+    letter-spacing: 1.5px;
+
+    font-weight: bold;
+
+    color: #81916C;
+}
+
+
+/* DATE VALUE */
+
+.dateRangeValue {
+    font-size: 15px;
+
+    font-family: 'Avenir Light', sans-serif;
+
+    font-weight: bold;
+
+    color: var(--olive-text);
+}
+
+
+/* ======================================
+   CARD FOOTER
+====================================== */
+
+.payrollCardFooter {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    border-top: 1px solid rgba(110, 140, 75, 0.2);
+
+    padding-top: 15px;
+
+    margin-top: auto;
+}
+
+
+/* STATUS */
+
+.payrollStatus {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    color: #71835A;
+}
+
+
+/* STATUS DOT */
+
+.statusDot {
+    height: 9px;
+    width: 9px;
+
+    border-radius: 50%;
+
+    background: #83B75A;
+
+    box-shadow:
+        0 0 6px rgba(131, 183, 90, 0.5);
+}
+
+
+/* VIEW DETAILS */
+
+.viewPayroll {
+    font-size: 12px;
+
+    font-weight: bold;
+
+    color: #627C49;
+}
+
+
+/* ======================================
+   RESPONSIVE DESIGN
+====================================== */
+
+@media screen and (max-width: 600px) {
+
+    #navigation {
+        padding: 10px 15px;
+    }
+
+    #allStaffHeader {
+        font-size: 19px;
+        letter-spacing: 3px;
+    }
+
+    #userMenu {
+        font-size: 13px;
+        padding: 8px;
+    }
+
+    #header2 {
+        min-height: 80px;
+    }
+
+    #portalHeader {
+        font-size: 19px;
+    }
+
+    #homeButton {
+        height: 40px;
+        width: 40px;
+
+        left: 15px;
+    }
+
+    #payrollContents {
+        padding: 20px 15px;
+        gap: 20px;
+    }
+
+    #weeklyPayDiv {
+        width: 100%;
+        max-width: 500px;
+        padding: 20px;
+    }
+
+    #dateRangeLabel {
+        font-size: 13px;
+    }
+
+}

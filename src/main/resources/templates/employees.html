@@ -1,0 +1,70 @@
+<div class="employees-container">
+	
+	<div id="employees-selection">
+		
+		<form
+		method="GET"
+		th:action="@{/employees}"
+		onsubmit="loadEmployeesByStatus(event, this)">
+			<button class="status_button">Active Employees</button>
+			<hr class="active_underline">	
+		</form>
+		
+		
+		<form
+		method="GET"
+		th:action="@{/inactiveEmployees}"
+		onsubmit="loadEmployeesByStatus(event,this)">
+			<button class="status_button">Inactive Employees</button>
+			<hr class="underline">
+		</form>
+		
+		
+		<form
+		method="GET"
+		th:action="@{/newEmployees}"
+		onsubmit="loadEmployeesByStatus(event,this)"
+		>
+			<button class="status_button">New Employees</button>
+			<hr class="underline">
+		
+		</form>		
+	</div>
+	
+	<h1 class="header_employees">Active Employees</h1>
+	
+	
+	<div id="mainBody">	
+		<div th:each="employee : ${employeesList}" class="employeeDiv">
+			<div id="profilePicture"></div>
+			<br>
+			<label class="label">Associate ID: </label>			
+			<label class="value" th:text="${employee.id}">995081750</label> 
+			<br>
+
+			<label class="label">First Name: </label> 
+			<label class="value" th:text="${employee.personalInformation.firstName}">Marquiz</label>
+			<br>	
+				
+			<label class="label">Last Name: </label>	
+			<label class="value" th:text="${employee.personalInformation.lastName}">Allen</label> 
+			<br> <br>
+
+			<div id="employeeActionBtns">
+			<form method="GET" action="/employeeInfo">
+				<button type="submit" class="manageBtn"> Manage Employee</button>
+				<input type="hidden" name="employeeId" th:value="${employee.id}">	
+			</form>	
+			
+			<form method="GET" th:action="@{/deactivate-employee/{id}(id=${employee.id})}">
+				<button type="submit" id="deactivateBtn">Deactivate Employee</button>
+				<input type="hidden" th:value="${employee.id}">
+			</form>
+			</div>
+			
+			
+			
+			</div>
+
+		</div>	
+</div>

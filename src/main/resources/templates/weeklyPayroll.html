@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="/styling/weeklyPayroll.css">
+
+    <title>AllStaff | Payroll Summary</title>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav id="navigation">
+
+        <div id="userDiv">
+            <label th:text="*{firstName}">Marquiz</label>
+            <label th:text="*{lastName}">Allen</label>
+
+            <div id="profilePictureDash"></div>
+        </div>
+
+        <h2 id="allStaffHeader">AllStaff</h2>
+
+    </nav>
+
+
+    <!-- PAGE HEADER -->
+    <header id="header2">
+
+        <h1>Payroll Summary</h1>
+
+        <form method="GET" action="/dashboard">
+            <button id="homeButton" type="submit">
+                &#8962;
+            </button>
+        </form>
+
+    </header>
+
+
+    <!-- MAIN PAYROLL CONTENT -->
+    <main id="payrollContents">
+
+        <div th:each="employee : ${payrollByEmployee}"
+             class="employeeDiv">
+
+
+            <!-- EMPLOYEE INFORMATION -->
+            <div class="employeeInformation">
+
+                <div class="employeeHeading">
+
+                    <span class="employeeSectionLabel">
+                        EMPLOYEE PAYROLL RECORD
+                    </span>
+
+                    <h2 class="employeeIdLabel"
+                        th:text="'Employee ID: ' + ${employee.key}">
+                        Employee ID: 12345
+                    </h2>
+					
+                </div>
+
+
+                <div th:each="info : ${employee.value[0]}"
+                     class="employeeDetails">
+
+                    <div class="employeeNameGroup">
+
+                        <span class="personalLabel"
+                              th:text="|${info.personalInformation.lastName}, ${info.personalInformation.firstName}|">
+                           
+                        </span>
+
+                        <span class="positionLabel"
+                              th:text="${info.employmentInformation.position}">
+                     
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PAYROLL TABLE -->
+            <div class="tableContainer">
+
+                <table class="payrollTable">
+
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Time In</th>
+                            <th>Time Out</th>
+                            <th>Payout</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="shift : ${employee.value}">
+
+                            <td th:text="${shift.date}">
+                                September 7, 2026
+                            </td>
+
+                            <td th:text="${shift.timeIn}">
+                                5:00 AM
+                            </td>
+
+                            <td th:text="${shift.timeOut}">
+                                3:00 PM
+                            </td>
+
+                            <td class="payoutValue"
+                                th:text="${shift.totalPayout}">
+                                $150.00
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- EMPLOYEE PAYOUT TOTAL -->
+            <div class="employeeTotal">
+
+                <span class="totalLabel">
+                    EMPLOYEE TOTAL PAYOUT
+                </span>
+
+                <h3 class="totalPayout">
+
+                    <span
+                        th:text="${#aggregates.sum(employee.value.![totalPayout])}">
+                        0.00
+                    </span>
+
+                </h3>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

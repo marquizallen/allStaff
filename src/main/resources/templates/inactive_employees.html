@@ -1,0 +1,67 @@
+<div class="inactiveEmployeesDiv">
+	
+	<div id="employees-selection">
+		<form 
+		method="GET" 
+		th:action="@{/employees}" 
+		onsubmit="loadEmployeesByStatus(event, this)">
+			<button class="status_button">Active Employees</button>
+			<hr class="underline">	
+		</form>
+			
+			
+		<form 
+		method="GET" 
+		th:action="@{/inactiveEmployees}" 
+		onsubmit="loadEmployeesByStatus(event,this)">
+			<button class="status_button">Inactive Employees</button>
+			<hr class="active_underline">	
+		</form>
+			
+			
+		<form 
+		method="GET" 
+		th:action="@{/newEmployees}" 
+		onsubmit="loadEmployeesByStatus(event,this)">
+			<button class="status_button">New Employees</button>
+			<hr class="underline">	
+		</form>	
+	</div>
+		
+	<h1 class="header_employees">Inactive Employees</h1>
+	
+		
+	<div id="mainBody">
+			
+		<div id="inactiveEmployeeDiv" th:each="inactive : ${inactive_employees}">		
+			<label class="label">First Name: </label>
+			<label class="value" th:text="${inactive.personalInformation.firstName}"></label> 
+			
+			<br> 
+			
+			<label class="label">Last Name: </label>
+			<label class="value" th:text="${inactive.personalInformation.lastName}"></label><br> <br>
+			
+			<label class="label">Previous Department: </label>
+			<label class="value" th:text="${inactive.lastDepartment}"></label> <br>
+			
+			<label class="label"> Previous Position Held: </label>
+			<label class="value" th:text="${inactive.lastPosition}"></label> <br>
+			
+			<label class="label">Previous Employment Type: </label>
+			<label class="value" th:text="${inactive.lastEmployment}"></label> <br> <br> <br>
+		
+			<label class="label">Associate ID: </label>
+			<label class="value" th:text="${inactive.id}"></label> <br>
+			
+			
+			<form method="GET" th:action="@{/reinstatement_page/{id}(id=${inactive.id})}">				
+				<button type="submit" class="reinstateBtn">Reinstate Employee</button>
+				<input type="hidden" name="employeeId" th:value="${inactive.id}">				
+			</form>		
+		</div>		
+	
+	</div>
+	
+</div>	
+

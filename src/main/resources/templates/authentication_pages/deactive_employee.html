@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<link href="/styling/acknowledgement_pages/deactivation.css" rel="stylesheet">
+		
+	</head>
+	
+	<header id="header">
+		<h1 style="letter-spacing: 10%;">AllStaff</h1>
+	</header>
+	
+	<body style="
+	margin: 0;
+	background-color: white;">
+		
+		
+		<div id="deactivateContainer">
+			<h2 id="headerTitle">Employee Inactive Status Acknowledgement</h2>
+			
+			
+			<div th:each="employee : ${employment}" id="employeeInfoDiv">
+				<input hidden name="employeeId" th:value="${employee.id}">
+				
+				<h3>Employee Information</h3>
+				<label class="employeeLabel">Employee Name: </label>
+				<label class="employeeValue" th:text="${employee.personalInformation.lastName}"></label>
+				<label class="employeeValue">,</label>
+				<label class="employeeValue" th:text="${employee.personalInformation.firstName}"></label> <br>
+				
+				<label class="employeeLabel">Position: </label>
+				<label class="employeeValue"th:text="${employee.position}"></label> <br>
+				
+				<label class="employeeLabel">Effective Date: </label>
+				<label class="employeeValue" th:text="*{dateNow}"></label>
+				
+			</div>
+			
+			<hr>
+			
+			<div class="checkboxesDiv">
+				<h2 id="headerTitle">Inactive Employment Status</h2>
+								
+				<p th:text="*{pleaseReview}"></p> 
+				<br>
+				
+				<div>
+					<input type="checkbox" class="checkbox">
+					<label th:text="*{effectiveDate}"></label>
+				</div>
+				
+				<div>
+					<input type="checkbox" class="checkbox">
+					<label th:text="*{notTermination}"></label>
+				</div>
+				
+				<div>
+					<input type="checkbox" class="checkbox">
+					<label th:text="*{notScheduled}"></label>
+				</div>
+				
+				<div>
+					<input type="checkbox" class="checkbox">
+					<label th:text="*{benefitsAffected}"></label>
+				</div>
+				
+				<div>
+					<input type="checkbox" class="checkbox">
+					<label th:text="*{dateNotGuaranteed}"></label>
+				</div>
+				
+				<div>
+					<input type="checkbox" class="checkbox">
+					<label th:text="*{currentContact}"></label>
+				</div>
+				
+				<div>
+					<input type="checkbox" class="checkbox">
+					<label th:text="*{askQuestions}"></label>
+				</div>		
+			</div>
+			
+			<hr> <br>
+			
+			<div id="acknowledgmentDiv">
+				<h2 id="headerTitle">Acknowledgement</h2>
+				<p th:text="*{acknowledgment}"></p>
+				
+			
+				<div>
+					<input type="checkbox" class="checkbox">
+					<label>Acknowledge Inactive Status</label>
+				</div>
+				<br>
+	
+				<label th:text="*{hasReviewed}"></label>
+			</div>
+			
+			
+			<form method="POST" th:action="@{/deactivate_employee}">
+				<input type="hidden" name="employeeId" th:value="${employment.id}"> 
+					<button id="submitButton" type="submit">Deactivate Employee</button>	
+			</form>
+			
+			
+			
+		</div>	
+		<script src="/javascript/script/deactivate_employee.js" ></script>
+	
+	</body>
+	
+</html>

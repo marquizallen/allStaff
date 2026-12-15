@@ -1,0 +1,512 @@
+
+/* ======================================
+   GLOBAL VARIABLES
+====================================== */
+
+:root {
+    --sage-light: #D5EDAA;
+    --lime-light: #D2FD9A;
+    --sage-medium: #B8D98B;
+    --sage-header: #A9C77D;
+
+    --cream: #F3F9E9;
+    --cream-green: #EAF4D9;
+
+    --olive-text: #526442;
+    --olive-dark: #405333;
+
+    --shadow-green: rgba(110, 140, 75, 0.18);
+}
+
+
+/* ======================================
+   BODY
+====================================== */
+
+body {
+    margin: 0;
+    padding: 0;
+
+    background: var(--cream);
+
+    font-family: 'Avenir Light', sans-serif;
+
+    min-height: 100vh;
+}
+
+
+/* ======================================
+   NAVIGATION
+====================================== */
+
+#navigation {
+    display: flex;
+    flex-direction: row-reverse;
+
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 10px 35px;
+
+    height: 70px;
+    box-sizing: border-box;
+
+    background: linear-gradient(
+        to bottom,
+        #D5EDAA,
+        #D2FD9A
+    );
+
+    box-shadow:
+        0 6px 15px rgba(110, 140, 75, 0.15),
+        inset 0 -2px 5px rgba(110, 140, 75, 0.08);
+}
+
+
+/* ======================================
+   USER PROFILE
+====================================== */
+
+#userDiv {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--olive-text);
+
+    font-family: 'Avenir', sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+
+/* ======================================
+   PROFILE PICTURE
+====================================== */
+
+#profilePictureDash {
+    background-image: url('/static/IMAGES/DEFAULT_PROFILE_PIC.png');
+
+    background-size: cover;
+    background-position: center;
+
+    height: 48px;
+    width: 48px;
+
+    border-radius: 50%;
+
+    border: 3px solid var(--cream);
+
+    box-shadow:
+        4px 4px 9px rgba(110, 140, 75, 0.2),
+        -3px -3px 7px rgba(255, 255, 255, 0.8);
+}
+
+
+/* ======================================
+   ALLSTAFF LOGO
+====================================== */
+
+#allStaffHeader {
+    color: var(--olive-text);
+
+    font-family: 'Skia Black', sans-serif;
+
+    letter-spacing: 7px;
+
+    margin: 0;
+
+    text-shadow:
+        2px 2px 4px rgba(110, 140, 75, 0.15);
+}
+
+
+/* ======================================
+   SECONDARY HEADER
+====================================== */
+
+#header2 {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 10px 45px;
+
+    background: linear-gradient(
+        145deg,
+        #EAF4D9,
+        #D5EDAA
+    );
+
+    color: var(--olive-text);
+
+    font-family: 'Avenir Light', sans-serif;
+
+    margin-bottom: 20px;
+
+    box-shadow:
+        0 5px 12px rgba(110, 140, 75, 0.12);
+}
+
+#header2 h1 {
+    font-size: 30px;
+    font-weight: 600;
+}
+
+
+/* ======================================
+   HOME BUTTON
+====================================== */
+
+#homeButton {
+    height: 48px;
+    width: 48px;
+
+    font-size: 25px;
+
+    color: var(--olive-dark);
+
+    border: none;
+    border-radius: 50%;
+
+    background: linear-gradient(
+        145deg,
+        #E9FFD0,
+        #B8D98B
+    );
+
+    box-shadow:
+        6px 6px 12px rgba(110, 140, 75, 0.2),
+        -5px -5px 12px rgba(255, 255, 255, 0.7),
+        inset 2px 2px 4px rgba(255, 255, 255, 0.5);
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+#homeButton:hover {
+    transform: translateY(-3px);
+
+    background: linear-gradient(
+        145deg,
+        #D2FD9A,
+        #B8D98B
+    );
+}
+
+
+/* ======================================
+   MAIN CONTENT
+====================================== */
+
+#contents {
+    display: flex;
+
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 30px;
+
+    padding: 35px;
+}
+
+
+/* ======================================
+   WEEKLY SCHEDULE CARD
+====================================== */
+
+.weekDiv {
+
+    width: 450px;
+    min-height: 190px;
+
+    padding: 25px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    border-radius: 25px;
+
+    background: linear-gradient(
+        145deg,
+        #D5EDAA,
+        #D2FD9A
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.4);
+
+    box-shadow:
+        10px 10px 20px rgba(110, 140, 75, 0.18),
+        -8px -8px 18px rgba(255, 255, 255, 0.75),
+        inset 2px 2px 5px rgba(255, 255, 255, 0.5);
+
+    transition: all 0.3s ease;
+}
+
+
+/* CARD HOVER */
+
+.weekDiv:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+        13px 15px 25px rgba(110, 140, 75, 0.22),
+        -7px -7px 16px rgba(255, 255, 255, 0.8),
+        inset 2px 2px 5px rgba(255, 255, 255, 0.6);
+}
+
+
+/* ======================================
+   WEEK CARD HEADER
+====================================== */
+
+.weekCardHeader {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    margin-bottom: 20px;
+}
+
+
+/* WEEK ID LABEL */
+
+.weekIdLabel {
+    font-size: 12px;
+
+    font-family: 'Menlo', monospace;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    color: #81916C;
+}
+
+
+/* WEEK ID VALUE */
+
+.weekIdValue {
+    font-size: 26px;
+
+    font-family: 'Menlo', monospace;
+
+    font-weight: bold;
+
+    color: var(--olive-dark);
+
+    text-decoration: none;
+
+    width: fit-content;
+
+    transition: all 0.2s ease;
+}
+
+.weekIdValue:hover {
+    color: #789B4D;
+
+    text-decoration: underline;
+
+    text-underline-offset: 5px;
+}
+
+
+/* ======================================
+   DATE INFORMATION
+====================================== */
+
+.weekCardDates {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    margin-bottom: 20px;
+}
+
+
+/* DATE LABEL */
+
+.datesLabel {
+    font-size: 12px;
+
+    font-family: 'Menlo', monospace;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    color: #81916C;
+}
+
+
+/* DATE RANGE */
+
+.dateRangeLabel {
+    font-size: 17px;
+
+    font-family: 'Avenir Light', sans-serif;
+
+    font-weight: bold;
+
+    color: #526442;
+}
+
+
+/* ======================================
+   CARD FOOTER
+====================================== */
+
+.weekCardFooter {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: center;
+
+    border-top: 1px solid rgba(110, 140, 75, 0.2);
+
+    padding-top: 15px;
+}
+
+
+/* SCHEDULE STATUS */
+
+.scheduleStatus {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: #71835A;
+
+    font-size: 12px;
+
+    font-weight: bold;
+}
+
+
+/* STATUS INDICATOR */
+
+.statusDot {
+    height: 9px;
+    width: 9px;
+
+    border-radius: 50%;
+
+    background: #83B75A;
+
+    box-shadow:
+        0 0 6px rgba(131, 183, 90, 0.5);
+}
+
+
+/* ======================================
+   DELETE BUTTON
+====================================== */
+
+.deleteButton {
+
+    padding: 9px 15px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        145deg,
+        #F5D9CF,
+        #EBC0B2
+    );
+
+    color: #89564A;
+
+    font-family: 'Avenir', sans-serif;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        4px 4px 9px rgba(130, 75, 65, 0.15),
+        -3px -3px 7px rgba(255, 255, 255, 0.65);
+
+    transition: all 0.2s ease;
+}
+
+.deleteButton:hover {
+    transform: translateY(-2px);
+
+    background: linear-gradient(
+        145deg,
+        #F0C8BA,
+        #E6AB9A
+    );
+
+    box-shadow:
+        5px 6px 12px rgba(130, 75, 65, 0.2),
+        -3px -3px 7px rgba(255, 255, 255, 0.65);
+}
+
+.deleteButton:active {
+    transform: translateY(1px);
+}
+
+
+/* ======================================
+   RESPONSIVE DESIGN
+====================================== */
+
+@media screen and (max-width: 600px) {
+
+    #navigation {
+        padding: 10px 15px;
+    }
+
+    #allStaffHeader {
+        font-size: 20px;
+        letter-spacing: 3px;
+    }
+
+    #userDiv {
+        font-size: 13px;
+        gap: 4px;
+    }
+
+    #profilePictureDash {
+        height: 38px;
+        width: 38px;
+    }
+
+    #header2 {
+        padding: 10px 20px;
+    }
+
+    #header2 h1 {
+        font-size: 22px;
+    }
+
+    #contents {
+        padding: 15px;
+        gap: 20px;
+    }
+
+    .weekDiv {
+        width: 100%;
+        max-width: 450px;
+    }
+
+    .dateRangeLabel {
+        font-size: 14px;
+    }
+
+}

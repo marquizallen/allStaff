@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AllStaff | Weekly Schedules</title>
+
+    <link rel="stylesheet"
+          href="styling/schedules_styling/weekly_links_styling.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav id="navigation">
+
+        <div id="userDiv">
+            <label th:text="*{firstName}">Marquiz</label>
+            <label th:text="*{lastName}">Allen</label>
+
+            <div id="profilePictureDash"></div>
+        </div>
+
+        <h1 id="allStaffHeader">AllStaff</h1>
+
+    </nav>
+
+
+    <!-- PAGE HEADER -->
+    <header id="header2">
+
+        <h1>Weekly Schedules</h1>
+
+        <form method="GET" th:action="@{/dashboard}">
+            <button id="homeButton" type="submit">
+                &#8962;
+            </button>
+        </form>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main id="contents">
+
+        <div class="weekDiv"
+             th:each="week : ${weeklySummaries}">
+
+            <div class="weekCardHeader">
+
+                <label class="weekIdLabel">
+                    WEEK ID
+                </label>
+
+                <a th:href="@{/weeklySchedule/{weekId}(weekId=${week.weekId})}"
+                   th:text="${week.weekId}"
+                   class="weekIdValue">
+                    99512312
+                </a>
+
+            </div>
+
+
+            <div class="weekCardDates">
+
+                <label class="datesLabel">
+                    SCHEDULE PERIOD
+                </label>
+
+                <label class="dateRangeLabel"
+                       th:text="|${#temporals.format(week.startDate, 'MMMM d, yyyy')} - ${#temporals.format(week.endDate, 'MMMM d, yyyy')}|">
+                    September 7, 2026 - September 13, 2026
+                </label>
+
+            </div>
+
+
+            <div class="weekCardFooter">
+
+                <span class="scheduleStatus">
+                    <span class="statusDot"></span>
+                    Weekly Schedule
+                </span>
+
+                <form method="POST"
+                      th:action="@{/deleteSchedule}"
+                      onsubmit="return confirm('Are you sure you want to delete this schedule?');">
+ 
+                    <input type="hidden"
+                           name="weekId"
+                           th:value="${week.weekId}">
+
+                    <button type="submit" class="deleteButton">
+                        Delete Schedule
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

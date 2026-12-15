@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AllStaff | Payroll Portal</title>
+    <link rel="stylesheet" href="styling/payrollPortal.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+	<nav id="navigation">
+        <div id="userMenu">
+            <label>First</label>
+            <label>Name</label>
+        </div>
+        <h2 id="allStaffHeader">AllStaff</h2>
+    </nav>
+
+
+    <!-- PAGE HEADER -->
+    <header id="header2">
+        <h1 id="portalHeader">Payroll Portal</h1>
+        <form method="GET" action="/dashboard">
+            <button id="homeButton" type="submit">
+                &#8962;
+            </button>
+        </form>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main id="payrollContents">
+        <div th:each="weeklyPay : ${weeklyPaySummary}"
+             id="weeklyPayDiv">
+            <!-- CARD HEADER -->
+            <div class="payrollCardHeader">
+                <span class="payrollEyebrow">
+                    PAYROLL SUMMARY
+                </span>
+
+                <span class="payrollIcon">
+                    $
+                </span>	
+			</div>
+
+
+            <!-- WEEK INFORMATION -->
+            <div class="weekInformation">
+
+                <label id="weekIdLabel">
+                    PAYROLL WEEK ID
+                </label>
+
+                <a th:href="@{/payrollSummary/{weekId}(weekId=${weeklyPay.weekId})}"
+                   th:text="${weeklyPay.weekId}"
+                   id="weekIdValue">
+                   
+                </a>
+
+            </div>
+
+
+            <!-- DATE INFORMATION -->
+            <div th:each="week : ${weeklySummaries}"
+                 th:if="${week.weekId == weeklyPay.weekId}"
+                 id="datesDiv">
+
+                <label class="datesLabel">
+                    PAYROLL PERIOD
+                </label>
+
+                <label class="dateRangeValue"
+                       th:text="|${#temporals.format(week.startDate, 'MMMM d, yyyy')} 
+					   - ${#temporals.format(week.endDate, 'MMMM d, yyyy')}|">
+                </label>
+
+            </div>
+
+
+            <!-- CARD FOOTER -->
+            <div class="payrollCardFooter">
+                <span class="payrollStatus">
+                    <span class="statusDot"></span>
+                    Payroll Record Available
+                </span>
+				
+                <span lass="viewPayroll">
+                    View Details →
+                </span>
+            </div>
+        </div>
+
+    </main>
+
+</body>
+</html>

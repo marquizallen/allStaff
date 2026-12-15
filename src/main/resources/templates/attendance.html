@@ -1,0 +1,263 @@
+<div class="attendanceContainer">
+
+    <!-- Management -->
+	<div class="employeeFullInfo">
+		<h1 class="deptHeader">Management</h1>
+        
+		<div class="spreadsheetHeader">
+			<span>Position</span>
+            <span>Employee Name</span>
+            <span>Time Start</span>
+            <span>Time End</span>
+        </div>
+
+      
+		<div class="employeeRow"
+		th:each="schedule : ${schedules}"
+		th:if="${schedule != null		
+			and schedule.employmentInformation != null		
+			and schedule.employmentInformation.department == 'MGMT'}">
+
+      
+			 
+			<span class="positionHeader"
+			th:text="${schedule.employmentInformation.position}">
+            </span>
+
+            <span class="employeeName"                  
+			th:text="${schedule.personalInformation.lastName} + 				  
+			', ' + ${schedule.personalInformation.firstName}">
+            </span>
+
+            <span class="timeValue"
+			th:text="${schedule.getFormattedStartTime}">
+			</span>
+
+            <span class="timeValue"      
+			th:text="${schedule.getFormattedEndTime}">
+			</span>
+        </div>
+    </div>
+
+
+    <!-- Electronics -->
+    <div class="employeeFullInfo">
+        <h1 class="deptHeader">Electronics</h1>
+
+        <div class="spreadsheetHeader">
+            <span>Position</span>
+            <span>Employee Name</span>
+            <span>Time Start</span>
+            <span>Time End</span>
+        </div>
+
+        <div th:each="schedule : ${schedules}"
+             th:if="${schedule != null
+                 and schedule.employmentInformation != null
+                 and schedule.employmentInformation.department == 'ELEC'}"
+             class="employeeRow">
+
+            <span class="positionHeader"
+                  th:text="${schedule.employmentInformation.position}">
+     
+            </span>
+
+            <span class="employeeName"
+                  th:text="${schedule.personalInformation.lastName} 
+				  + ', ' + ${schedule.personalInformation.firstName}">
+            </span>
+
+            <span class="timeValue"
+                  th:text="${schedule.startTime}"></span>
+
+            <span class="timeValue"
+                  th:text="${schedule.endTime}"></span>
+        </div>
+    </div>
+
+
+    <!-- Front End -->
+    <div class="employeeFullInfo">
+        <h1 class="deptHeader">Front End</h1>
+
+        <div class="spreadsheetHeader">
+            <span>Position</span>
+            <span>Employee Name</span>
+            <span>Time Start</span>
+            <span>Time End</span>
+        </div>
+
+        <div class="employeeRow"
+		 th:each="schedule : ${schedules}"
+		 th:if="${schedule != null                
+			and schedule.employmentInformation != null
+			and schedule.employmentInformation.department == 'FRONT'}">
+
+            <span class="positionHeader"                  
+			th:text="${schedule.employmentInformation.position}">
+            </span>
+
+            <span class="employeeName"
+			th:text="${schedule.personalInformation.lastName} +
+			', ' + ${schedule.personalInformation.firstName}">
+            </span>
+
+            <span class="timeValue"      
+			th:text="${schedule.startTime}">
+			</span>
+
+            <span class="timeValue"
+			th:text="${schedule.endTime}">
+			</span>
+			
+        </div>
+    </div>
+
+
+    <!-- Hardware -->
+    <div class="employeeFullInfo">
+        <h1 class="deptHeader">Hardware</h1>
+
+        <div class="spreadsheetHeader">
+            <span>Position</span>
+            <span>Employee Name</span>
+            <span>Time Start</span>
+            <span>Time End</span>
+        </div>
+
+        <div th:each="schedule : ${schedules}"
+             th:if="${schedule != null
+                 and schedule.employmentInformation != null
+                 and schedule.employmentInformation.department == 'HARD'}"
+             class="employeeRow">
+
+            <span class="positionHeader"
+                  th:text="${schedule.employmentInformation.position}">
+            </span>
+
+            <span class="employeeName"
+                  th:text="${schedule.personalInformation.lastName} + 
+				  ', ' + ${schedule.personalInformation.firstName}">
+              
+            </span>
+
+            <span class="timeValue"
+                  th:text="${schedule.startTime}"></span>
+
+            <span class="timeValue"
+                  th:text="${schedule.endTime}"></span>
+        </div>
+    </div>
+
+
+    <!-- Appliances -->
+    <div class="employeeFullInfo">
+        <h1 class="deptHeader">Appliances</h1>
+
+        <div class="spreadsheetHeader">
+            <span>Position</span>
+            <span>Employee Name</span>
+            <span>Time Start</span>
+            <span>Time End</span>
+        </div>
+
+        <div th:each="schedule : ${schedules}"
+             th:if="${schedule != null
+                 and schedule.employmentInformation != null
+                 and schedule.employmentInformation.department == 'APP'}"
+             class="employeeRow">
+
+            <span class="positionHeader"
+                  th:text="${schedule.employmentInformation.position}">
+               
+            </span>
+
+            <span class="employeeName"
+                  th:text="${schedule.personalInformation.lastName} + 
+				  ', ' + ${schedule.personalInformation.firstName}">
+           
+            </span>
+
+            <span class="timeValue"
+                  th:text="${schedule.startTime}"></span>
+
+            <span class="timeValue"
+                  th:text="${schedule.endTime}"></span>
+        </div>
+    </div>
+
+
+    <!-- Stock Room -->
+    <div class="employeeFullInfo">
+        <h1 class="deptHeader">Stock Room</h1>
+
+        <div class="spreadsheetHeader">
+            <span>Position</span>
+            <span>Employee Name</span>
+            <span>Time Start</span>
+            <span>Time End</span>
+        </div>
+
+        <div th:each="schedule : ${schedules}"
+             th:if="${schedule != null
+                 and schedule.employmentInformation != null
+                 and schedule.employmentInformation.department == 'STOCK'}"
+             class="employeeRow">
+
+            <span class="positionHeader"
+                  th:text="${schedule.employmentInformation.position}">
+                
+            </span>
+
+            <span class="employeeName"
+                  th:text="${schedule.personalInformation.lastName} + 
+				  ', ' + ${schedule.personalInformation.firstName}">
+             
+            </span>
+
+            <span class="timeValue"
+                  th:text="${schedule.startTime}"></span>
+
+            <span class="timeValue"
+                  th:text="${schedule.endTime}"></span>
+        </div>
+    </div>
+
+
+    <!-- Custodian -->
+    <div class="employeeFullInfo">
+        <h1 class="deptHeader">Custodian</h1>
+
+        <div class="spreadsheetHeader">
+            <span>Position</span>
+            <span>Employee Name</span>
+            <span>Time Start</span>
+            <span>Time End</span>
+        </div>
+
+        <div th:each="schedule : ${schedules}"
+             th:if="${schedule != null
+                 and schedule.employmentInformation != null
+                 and schedule.employmentInformation.department == 'CUST'}"
+             class="employeeRow">
+
+            <span class="positionHeader"
+                  th:text="${schedule.employmentInformation.position}">
+              
+            </span>
+
+            <span class="employeeName"
+                  th:text="${schedule.personalInformation.lastName} + 
+				  ', ' + ${schedule.personalInformation.firstName}">
+               
+            </span>
+
+            <span class="timeValue"
+                  th:text="${schedule.startTime}"></span>
+
+            <span class="timeValue"
+                  th:text="${schedule.endTime}"></span>
+        </div>
+    </div>
+
+</div>

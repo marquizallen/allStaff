@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<link rel="stylesheet" href="/styling/acknowledgement_pages/reinstatementPage.css">
+	</head>	
+
+	<header id="header">
+		<h1 style="letter-spacing: 10%;">AllStaff</h1>
+	</header>
+	
+	<body style="background-color: rgb(24, 24, 24);">
+		
+		<div id="mainContainer">
+		<div id="infos">
+			<label class="label">Name: </label>
+			<label class="value" th:text=
+			"${employee.personalInformation.lastName} 
+			+ ', '
+			+ ${employee.personalInformation.firstName}"></label> <br><br>
+			
+			<label class="label">Date of Reinstatement: </label> 
+			<label class="value" th:text="*{dateNow}"></label>
+		</div>
+		</div>
+	
+		<div id="checkboxesMain">
+		<div class="checkboxesDiv">					
+			<h2>Reinstatement Clause</h2>														
+			<p th:text="*{pleaseReview}"></p> 					
+			<br>
+												
+			<div class="state">							
+				<input type="checkbox" class="checkbox">						
+				<label th:text="*{reinstatement}"></label>				
+			</div>
+												
+			<div>						
+				<input type="checkbox" class="checkbox">							
+				<label th:text="*{approval}"></label>						
+			</div>
+						
+			<div>							
+				<input type="checkbox" class="checkbox">						
+				<label th:text="*{employmentTerms}"></label>						
+			</div>
+												
+			<div>						
+				<input type="checkbox" class="checkbox">							
+				<label th:text="*{workAuthorization}"></label>						
+			</div>
+															
+			<div>							
+				<input type="checkbox" class="checkbox">							
+				<label th:text="*{systemAccess}"></label>						
+			</div>						
+						
+			<div>							
+				<input type="checkbox" class="checkbox">							
+				<label th:text="*{policies}"></label>						
+			</div>
+			
+			<div>
+				<input type="checkbox" class="checkbox">
+				<label th:text="*{informationAccurate}"></label>
+			</div>
+												
+			<div>							
+				<input type="checkbox" class="checkbox">							
+				<label th:text="*{askQuestions}"></label>						
+			</div>							
+		</div>
+					
+					
+		<div id="acknowledgementDiv">					
+			<h2>Acknowledgement</h2>					
+			<p th:text="*{acknowledgement}"></p>												
+			<br>
+						
+			<div>							
+				<input type="checkbox" class="checkbox">							
+				<label>I acknowledge.</label>						
+			</div>
+									
+			<br>						
+			
+			<form method="GET" action="/employeeInfo">						
+				<button type="submit" id="manageBtn">Reinstate Employee</button>	
+				<input type="hidden" name="employeeId" th:value="${employee.id}">							
+			</form>							
+			
+					
+		</div>
+		</div>
+		<script src="/javascript/script/reinstatement.js"></script>
+									
+	</body>
+
+</html>

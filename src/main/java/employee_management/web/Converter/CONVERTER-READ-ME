@@ -1,0 +1,77 @@
+
+****************************
+**		Converters        **
+****************************
+
+- The Converters package contains custom Spring conversion components responsible for transforming
+incoming values from one data type to another.
+
+- These converters implement Spring Framework's Converter<S,T> interface, providing a centralized and 
+reusable approach to handling application-specific type conversions.
+
+- By centralizing conversion logic, the application avoids duplicating transformation and lookip across
+controllers and other application components.
+
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+|		PURPOSE          |
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+The primary responsibilities of this package are:
+- Centralize application-specific conversion logic.
+- Transform incoming identifiers and values into their corresponding application objects.
+- Promote code reusability and consistency throughout the application.
+- Reduce repetitive conversion and lookup operations in controllers and other components.
+- Integrate custom type conversion with Spring's conversion infrastructure.
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+|	 IMPLEMENTATION       |
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+- Custom converters implement Spring Framework's Converter <S, T> interface.
+	> S: represents the source data type.
+	> T: represents the target data type.
+	
+- Each converter implements the convert() method, which defines the transformation logic between the source
+and target types.
+- Converters are annotated with @Component to allow Spring to discover and manage them as application components.
+
+
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+----EXAMPLE-------------->>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+DepartmentByIdConverter.java
+- converts a department identifier (String) into its corresponding DepartmentOptions object.
+
+~ Conversion Process ~
+1.) Receives a department identifier as String.
+2.) Searches the internal department mapping for the corresponding entry.
+3.) Retrieves and returns the associated DepartmentOptions object.
+
+~ Example Mapping ~ 
+Department ID: MGMT
+Department Name: Management
+
+Department ID: ELEC
+Department Name: Electronics
+
+Department ID: FRONT
+Department Name: Front End
+and etc..,
+
+```
+Other custom converters in this application:
+- EmploymentTypeByIdConverter.java: converts an employment identifier into its corresponding EmploymentTypeOptions object.
+- PositionIdByConverter.java: converts a position identifier into its corresponding PostionOptions object.
+- TimeConverter.java: converts a 24 hour time format into a human-readable 12 hour time format.
+````
+
+~~~~~~~~~~~~~~~~~~~~~~~~~
+		  USAGE
+~~~~~~~~~~~~~~~~~~~~~~~~~
+- Spring can utilize registered converters when converting incoming values into their corresponding target
+types, such as during request parameter or form-data binding.
+
+- This allows application components to work with strongly typed objects rather than repeatedly handling raw
+incoming identifiers.
